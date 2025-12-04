@@ -2,8 +2,16 @@
   display: inline-block;
   flex-grow: 0;
   padding: 8px 24px;
-  font-size: 20px;
+  font-size: 14px;
   color: var(--white);
   background-color: var(--pink);
   border-radius: 50px;
+}
+
+@media (screen(xl)) {
+
+  .tag {
+    font-size: 20px;
+  }
+
 }

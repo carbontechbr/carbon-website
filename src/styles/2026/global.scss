@@ -2,6 +2,7 @@
 @import "./components/title";
 @import "./components/tag";
 @import "./components/button";
+@import "./components/form";
 
 :root {
   --blue: #00003F;
@@ -41,7 +42,7 @@ p {
   padding: 0 var(--spacing);
 }
 
-@media (max-width: 979px) {
+@media (max-width: 1259px) {
 
   .only-desktop {
     display: none;
@@ -49,7 +50,7 @@ p {
   
 }
 
-@media (screen(lg)) {
+@media (screen(xl)) {
 
   body {
     font-size: var(--font-size-desktop);

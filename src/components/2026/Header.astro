@@ -35,7 +35,8 @@ import ButtonArrow from "./common/ButtonArrow.astro";
 <style lang="scss">
 
   .header {
-    position: relative;
+    position: sticky;
+    top: 0;
     background-color: var(--blue);
     border-bottom: 1px solid var(--neutral-blue);
     z-index: 10;
@@ -44,13 +45,13 @@ import ButtonArrow from "./common/ButtonArrow.astro";
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 90px;
+      height: 70px;
     }
   }
 
   .menu-toggle {
     svg {
-      width: 48px;
+      width: 32px;
       fill: var(--white);
     }
 
@@ -69,10 +70,12 @@ import ButtonArrow from "./common/ButtonArrow.astro";
     }
   }
 
-  @media (screen(lg)) {
+  @media (screen(xl)) {
 
     .header {
-      
+      .container {
+        height: 90px;
+      }
     }
 
     .menu-toggle {

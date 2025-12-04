@@ -1,15 +1,9 @@
 ---
 import Layout from '@/layouts/2026/Layout.astro';
 
-import BannerHero from '@/components/BannerHero.astro';
-import Team from '@/components/Team.astro';
-import Skills from '@/components/Skills.astro';
-import BannerVideo from '@/components/BannerVideo.astro';
-import ContactForm from '@/components/ContactForm.astro';
-import ContactInformation from '@/components/ContactInformation.astro';
-
 import HomeHero from '@/components/2026/HomeHero.astro';
 import HomeAbout from '@/components/2026/HomeAbout.astro';
+import HomeContact from '@/components/2026/HomeContact.astro';
 
 import { getI18N } from "@/i18n";
 
@@ -22,6 +16,6 @@ const i18n = getI18N({ currentLocale });
 		<HomeHero />
 		<HomeAbout />
 		
-		
+		<HomeContact/>
 	</main>
 </Layout>

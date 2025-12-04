@@ -1,10 +1,42 @@
+---
+import HeroAnimatedElements from "./HeroAnimatedElements.astro"
+---
+
 <section id="homeHero" class="section homeHero" aria-labelledby="homeHero-heading">
+  <HeroAnimatedElements />
+
   <div class="container">
 
-    <header class="section-header">
-      <h1 id="homeHero-heading" class="title-large">Soluções inteligentes para destravar o potencial do seu e-commerce</h1>
-      <p class="title-description">Na Carbon Tech, combinamos design, IA e Salesforce para impulsionar vendas com eficiência e clareza.</p>
-    </header>
+    <div class="homeHero__content">
+      <header class="section-header">
+        <h1 id="homeHero-heading" class="title-large">Soluções inteligentes para destravar o potencial do seu e-commerce</h1>
+        <p class="title-description">Na Carbon Tech, combinamos design, IA e Salesforce para impulsionar vendas com eficiência e clareza.</p>
+      </header>
+    </div>
+
+    <div class="phones">
+
+      <div class="phone phone--left">
+
+        <div class="tooltip">
+          <p>Vendas no Whatsapp</p>
+          <p>Um canal de vendas completo, direto na conversa.</p>
+        </div>
+
+        <img src="/images/2026/home-cover-phone1.png" alt="">
+
+      </div>
+      
+      <div class="phone phone--right">
+        <div class="tooltip">
+          <p>Agentes de IA para conversão</p>
+          <p>Automação inteligente para escalar vendas com personalização.</p>
+        </div>
+
+        <img src="/images/2026/home-cover-phone2.png" alt="">
+      </div>
+
+    </div>
     
   </div>
 </section>
@@ -13,6 +45,8 @@
 
   .homeHero {
     position: relative;
+    height: calc(100vh - 90px);
+    min-height: 800px;
     text-align: center;
     background-color: var(--blue);
 
@@ -22,6 +56,71 @@
 
     .title-description {
       color: var(--white);
+    }
+  }
+
+  .homeHero__content {
+    display: flex;
+    align-items: center;
+    height: calc(100vh - 730px);
+    min-height: 180px;
+  }
+
+  .phones {
+    .phone {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+
+      .tooltip {
+        position: absolute;
+        width: 400px;
+        padding: 20px;
+        background-color: var(--white);
+        border-radius: 16px;
+
+        //box-shadow: 0px 8px 8px -4px #00000008;
+        box-shadow: 0px 20px 24px -4px #00000014;
+      }
+
+      &--left {
+        animation: moveToLeft 2s ease-in-out forwards;
+
+        .tooltip {
+          top: -10px;
+          left: -60px;
+        }
+      }
+
+      &--right {
+        animation: moveToRight 2s ease-in-out forwards;
+
+        .tooltip {
+          top: -30px;
+          right: -40px;
+        }
+      }
+    }
+
+    
+  }
+
+  @keyframes moveToLeft {
+    0% {
+      transform: translateX(-50%);
+    }
+    100% {
+      transform: translateX(-95%);
+    }
+  }
+
+  @keyframes moveToRight {
+    0% {
+      transform: translateX(-50%);
+    }
+    100% {
+      transform: translateX(-5%);
     }
   }
 

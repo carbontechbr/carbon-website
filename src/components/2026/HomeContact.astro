@@ -1,0 +1,91 @@
+---
+import ContactForm from "./ContactForm.astro"
+import EmailIcon from "./icons/EmailIcon.astro"
+import WhatsAppIcon from "./icons/WhatsAppIcon.astro"
+import MapIcon from "./icons/MapIcon.astro"
+---
+
+<section id="carbonContact" class="section homeContact" aria-labelledby="carbonContact-heading">
+  <div class="container">
+
+    <div class="homeContact__columns">
+      <div class="homeContact__left">
+
+        <header class="section-header">
+          <span class="tag">contato</span>
+          <h4 class="title-large" id="carbonContact-heading">Fale com a Carbon</h4>
+          <p class="title-description">Preencha o formulário, mande e-mail ou ligue, vamos conversar sobre o seu projeto.</p>
+        </header>
+
+        <ul class="homeContact__list">
+          <li>
+            <span>
+              <EmailIcon />
+            </span>
+            <span>contato@carbontech.com.br</span>
+          </li>
+          <li>
+            <span>
+              <WhatsAppIcon />
+            </span>
+            <span>+55 11 98653-9266</span>
+          </li>
+          <li>
+            <span>
+              <MapIcon />
+            </span>
+            <span>Rua dos Pinheiros, 498<br>Pinheiros • São Paulo • 05422-001</span>
+          </li>
+        </ul>
+
+      </div>
+      <div class="homeContact__right">
+
+        <ContactForm />
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style lang="scss">
+
+  .homeContact__columns {
+    display: flex;
+    gap: var(--spacing);
+  }
+
+  .homeContact__list {
+    margin: var(--spacing) 0 0;
+    line-height: 1.4em;
+    color: var(--neutral-blue);
+
+    li {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin: 0 0 var(--spacing);
+
+      &:last-child {
+        margin: 0;
+      }
+    }
+  }
+
+  @media (screen(xl)) {
+
+    .homeContact {
+      .section-header {
+        align-items: flex-start;
+      }
+    }
+
+    .homeContact__left,
+    .homeContact__right {
+      flex: 1 1 50%;
+    }
+
+  }
+
+</style>

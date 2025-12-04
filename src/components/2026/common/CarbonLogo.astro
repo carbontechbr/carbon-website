@@ -70,7 +70,15 @@ const { main = "#FC2791", detail = "#F7F7FA" } = Astro.props;
 <style lang="scss">
 
   .logo {
-    max-width: 180px;
+    max-width: 150px;
+  }
+
+  @media (screen(lg)) {
+
+    .logo {
+      max-width: 180px;
+    }
+
   }
 
 </style>
