@@ -1,0 +1,40 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 40px;
+  color: var(--white);
+  background-color: var(--blue);
+  border: 1px solid var(--blue);
+  border-radius: 50px;
+  transition: background-color 250ms;
+
+  svg {
+    stroke: var(--pink);
+    transition: stroke 250ms, transform 250ms;
+  }
+
+  &:hover {
+    background-color: var(--pink);
+    border-color: var(--pink);
+
+    svg {
+      stroke: var(--blue);
+      transform: translateX(5px);
+    }
+  }
+
+  &.button-outline {
+    color: var(--pink);
+    background-color: transparent;
+    border-color: var(--pink);
+
+    &:hover {
+      svg {
+        stroke: var(--white);
+      }
+    }
+  }
+
+  
+}

@@ -1,0 +1,24 @@
+---
+import Head from '@/components/2026/Head.astro';
+import Header from '@/components/2026/Header.astro';
+import Footer from '@/components/2026/Footer.astro';
+
+const { title, description } = Astro.props;
+const { currentLocale } = Astro;
+---
+
+<!doctype html>
+<html lang={currentLocale}>
+	<head>
+		<Head title={title} description={description} />
+	</head>
+	<body>
+		<Header />
+		<slot />
+		<Footer />
+	</body>
+</html>
+
+<style lang="scss" is:global>
+	@import '@/styles/2026/global.scss';
+</style>

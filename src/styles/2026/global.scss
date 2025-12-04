@@ -1,0 +1,62 @@
+@import "./components/section";
+@import "./components/title";
+@import "./components/tag";
+@import "./components/button";
+
+:root {
+  --blue: #00003F;
+  --neutral-blue: #4C4C78;
+
+  --pink: #FC2791;
+  --white: #F7F7FA;
+
+  --spacing: 24px;
+  --section-spacing: 54px;
+
+  --font-size-mobile: 16px;
+  --font-size-desktop: 20px;
+}
+
+html {
+  font-family: "Sometype Mono", monospace;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-size: var(--font-size-mobile);
+}
+
+p {
+  line-height: 1.2;
+}
+
+.container {
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 var(--spacing);
+}
+
+@media (max-width: 979px) {
+
+  .only-desktop {
+    display: none;
+  }
+  
+}
+
+@media (screen(lg)) {
+
+  body {
+    font-size: var(--font-size-desktop);
+  }
+
+  .only-mobile {
+    display: none;
+  }
+
+}

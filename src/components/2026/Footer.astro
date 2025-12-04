@@ -1,0 +1,86 @@
+---
+import CarbonLogo from "./common/CarbonLogo.astro";
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__columns">
+      <div class="footer__left">
+
+        <CarbonLogo main="#F7F7FA" />
+
+      </div>
+      <div class="footer__center">
+
+        <nav>
+          <ul>
+            <li>
+              <a href="">A Carbon</a>
+            </li>
+            <li>
+              <a href="">Nossas Soluções</a>
+              <ul>
+                <li>
+                  <a href="">→ Whatsapp Commerce</a>
+                </li>
+                <li>
+                  <a href="">→ AI Agents</a>
+                </li>
+                <li>
+                  <a href="">→ Consultoria</a>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <a href="">Entre em contato</a>
+            </li>
+          </ul>
+        </nav>
+
+      </div>
+      <div class="footer__right">
+
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="gray"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-2 16h-2v-6h2v6zm-1-6.891c-.607 0-1.1-.496-1.1-1.109 0-.612.492-1.109 1.1-1.109s1.1.497 1.1 1.109c0 .613-.493 1.109-1.1 1.109zm8 6.891h-1.998v-2.861c0-1.881-2.002-1.722-2.002 0v2.861h-2v-6h2v1.093c.872-1.616 4-1.736 4 1.548v3.359z"/></svg>
+
+      </div>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="container">
+      <span>© Copyright Carbon Tech. Todos os direitos reservados.</span>
+    </div>
+  </div>
+</footer>
+
+<style lang="scss">
+
+  .footer {
+    color: var(--white);
+    background-color: var(--blue);
+  }
+
+  .footer .container {
+    padding-top: var(--section-spacing);
+    padding-bottom: var(--section-spacing);
+  }
+
+  .footer__bottom {
+    text-align: center;
+    border-top: 1px solid var(--neutral-blue);
+
+    span {
+      font-size: 16px;
+      font-weight: 400;
+    }
+  }
+
+  @media (screen(md)) {
+
+    .footer__columns {
+      display: flex;
+      justify-content: space-between;
+    }
+
+  }
+
+</style>
