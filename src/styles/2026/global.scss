@@ -8,16 +8,24 @@
   --blue: #00003F;
   --neutral-blue: #4C4C78;
 
-  --linear-gradient: linear-gradient(130deg,rgba(76, 76, 120, 1) 0%, rgba(0, 0, 63, 1) 100%);
+  
+  --dark-gray: #1E232B;
+  --dark-gray-border: #3F4552;
 
   --pink: #FC2791;
   --white: #F7F7FA;
+
+  --linear-gradient: linear-gradient(130deg,rgba(76, 76, 120, 1) 0%, rgba(0, 0, 63, 1) 100%);
+  --pink-gradient: linear-gradient(130deg, #FC2791 0%, #B30059 100%);
+  --box-shadow: 0px 0px 60px -16px #29293433;
 
   --spacing: 24px;
   --section-spacing: 54px;
 
   --font-size-mobile: 16px;
   --font-size-desktop: 20px;
+
+  --card-radius: 16px;
 }
 
 html {

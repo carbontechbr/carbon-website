@@ -38,9 +38,9 @@ import ButtonArrow from "./common/ButtonArrow.astro";
     position: fixed;
     top: 0;
     width: 100%;
-    //background-color: var(--blue);
     border-bottom: 1px solid var(--neutral-blue);
     z-index: 10;
+    transition: background-color 250ms;
 
     .container {
       display: flex;
@@ -48,6 +48,10 @@ import ButtonArrow from "./common/ButtonArrow.astro";
       align-items: center;
       height: 70px;
     }
+  }
+
+  .header-sticky {
+    background-color: var(--blue);
   }
 
   .menu-toggle {
@@ -140,6 +144,13 @@ import ButtonArrow from "./common/ButtonArrow.astro";
           closeMenu();
         }
         isMobileView = newIsMobileView;
+      });
+    }
+
+    const header = document.querySelector('.header');
+    if (header) {
+      window.addEventListener('scroll', function() {
+        header.classList.toggle('header-sticky', window.scrollY > 0);
       });
     }
   });
