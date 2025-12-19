@@ -1,4 +1,5 @@
 ---
+import SwiperSlider from './common/SwiperSlider.astro';
 import ButtonArrow from "./common/ButtonArrow.astro"
 ---
 
@@ -14,25 +15,50 @@ import ButtonArrow from "./common/ButtonArrow.astro"
       <p class="title-description">Na Carbon Tech, unimos experiência prática e visão estratégica para criar soluções que geram impacto real com agilidade, inteligência e foco em resultado.</p>
     </header>
 
-    <ul class="aboutCarbon__cards">
-      <li>
-        <img src="/images/2026/sobre-ilustracao-1.svg" alt="">
-        <h3>Experiência que constrói confiança</h3>
-        <p>+15 anos atuando com Salesforce e e-commerce. Cases como Natura, Audi, Cacau Show e Havaianas.</p>
-      </li>
+    <SwiperSlider 
+      options={{
+        slidesPerView: 5,
+        navigation: true,
+        breakpoints: {
+          1280: {
+            slidesPerView: 4,
+            spaceBetween: 40,
+          }
+        }
+      }}
+    >
+      <swiper-slide>
+        <div class="aboutCarbon__card">
+          <img src="/images/2026/sobre-ilustracao-1.svg" alt="">
+          <h3>Experiência que constrói confiança</h3>
+          <p>+15 anos atuando com Salesforce e e-commerce. Cases como Natura, Audi, Cacau Show e Havaianas.</p>
+        </div>
+      </swiper-slide>
 
-      <li>
-        <img src="/images/2026/sobre-ilustracao-1.svg" alt="">
-        <h3>Experiência que constrói confiança</h3>
-        <p>+15 anos atuando com Salesforce e e-commerce. Cases como Natura, Audi, Cacau Show e Havaianas.</p>
-      </li>
+      <swiper-slide>
+        <div class="aboutCarbon__card">
+          <img src="/images/2026/sobre-ilustracao-1.svg" alt="">
+          <h3>Experiência que constrói confiança</h3>
+          <p>+15 anos atuando com Salesforce e e-commerce. Cases como Natura, Audi, Cacau Show e Havaianas.</p>
+        </div>
+      </swiper-slide>
 
-      <li>
-        <img src="/images/2026/sobre-ilustracao-1.svg" alt="">
-        <h3>Experiência que constrói confiança</h3>
-        <p>+15 anos atuando com Salesforce e e-commerce. Cases como Natura, Audi, Cacau Show e Havaianas.</p>
-      </li>
-    </ul>
+      <swiper-slide>
+        <div class="aboutCarbon__card">
+          <img src="/images/2026/sobre-ilustracao-1.svg" alt="">
+          <h3>Experiência que constrói confiança</h3>
+          <p>+15 anos atuando com Salesforce e e-commerce. Cases como Natura, Audi, Cacau Show e Havaianas.</p>
+        </div>
+      </swiper-slide>
+
+      <swiper-slide>
+        <div class="aboutCarbon__card">
+          <img src="/images/2026/sobre-ilustracao-1.svg" alt="">
+          <h3>Experiência que constrói confiança</h3>
+          <p>+15 anos atuando com Salesforce e e-commerce. Cases como Natura, Audi, Cacau Show e Havaianas.</p>
+        </div>
+      </swiper-slide>
+    </SwiperSlider>
 
     <ButtonArrow label="Conheça nossas soluções" href="#" />
 
@@ -45,7 +71,7 @@ import ButtonArrow from "./common/ButtonArrow.astro"
     text-align: center;
   }
 
-  .aboutCarbon__cards {
+  .aboutCarbon__card {
     padding: var(--spacing);
     border-radius: 16px;
     box-shadow: 0px 0px 60px -16px #29293433;
