@@ -1,0 +1,14 @@
+
+<button class="backToTop" aria-label="Voltar ao topo">
+  Voltar ao topo
+</button>
+
+<script>
+	const btnScroll = document.querySelector('.backToTop');
+	btnScroll.addEventListener('click', () => {
+		window.scrollTo({
+			top: 0,
+			behavior: 'smooth'
+		});
+	});
+</script>
