@@ -54,6 +54,9 @@ import MapIcon from "./icons/MapIcon.astro"
   .homeContact__columns {
     display: flex;
     gap: var(--spacing);
+    flex-direction: column;
+    max-width: 600px;
+    margin: 0 auto;
   }
 
   .homeContact__list {
@@ -79,6 +82,12 @@ import MapIcon from "./icons/MapIcon.astro"
       .section-header {
         align-items: flex-start;
       }
+    }
+
+    .homeContact__columns {
+      flex-direction: row;
+      max-width: initial;
+      margin: initial;
     }
 
     .homeContact__left,
