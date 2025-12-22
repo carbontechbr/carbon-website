@@ -25,10 +25,13 @@ import Caret from "./icons/Caret.astro"
 <style lang="scss">
   .backToTop {
     position: fixed;
-    bottom: 10px;
-    right: 10px;
-    width: 64px;
-    height: 64px;
+    bottom: 16px;
+    right: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 48px;
+    height: 48px;
     background-color: var(--pink);
     background: var(--pink-gradient);
     border-radius: 50%;
@@ -38,7 +41,7 @@ import Caret from "./icons/Caret.astro"
     transition: opacity 250ms, transform 250ms;
 
     svg {
-      display: inline-block;
+      transform: scale(0.6);
     }
   }
 

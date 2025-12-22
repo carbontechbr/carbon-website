@@ -1,4 +1,6 @@
-
+---
+import SwiperSlider from './common/SwiperSlider.astro'
+---
 
 <section id="team" class="section team" aria-labelledby="team-heading">
   <div class="container">
@@ -11,5 +13,114 @@
       <p class="title-description">Os desafios da liderança tecnológica no centro da transformação digital</p>
     </header>
 
+    <div class="team__slider">
+      <SwiperSlider 
+        options={{
+          slidesPerView: 1,
+          spaceBetween: 16,
+          breakpoints: {
+            768: {
+              slidesPerView: 2,
+            },
+            1200: {
+              slidesPerView: 5
+            }
+          }
+        }}
+      >
+        <swiper-slide>
+          <div class="team__card">
+            <img src="/images/2026/placeholder.png" alt="">
+
+            <h4 class="team__name">Rafael Ruppel</h4>
+            <p class="team__role">founder e advisor</p>
+
+            <p class="team__subtitle">20+ anos em e-Commerce. Ex-VP da Salesforce.</p>
+
+            <p class="team__description">Fundador e ex-CEO da Atonit, primeira empresa da América Latina adquirida pela Salesforce. Ex-VP de Product Management na Salesforce.</p>
+          </div>
+        </swiper-slide>
+
+        <swiper-slide>
+          <div class="team__card">
+            <img src="/images/2026/placeholder.png" alt="">
+
+            <h4 class="team__name">Rafael Ruppel</h4>
+            <p class="team__role">founder e advisor</p>
+
+            <p class="team__subtitle">20+ anos em e-Commerce. Ex-VP da Salesforce.</p>
+
+            <p class="team__description">Fundador e ex-CEO da Atonit, primeira empresa da América Latina adquirida pela Salesforce. Ex-VP de Product Management na Salesforce.</p>
+          </div>
+        </swiper-slide>
+
+        <swiper-slide>
+          <div class="team__card">
+            <img src="/images/2026/placeholder.png" alt="">
+
+            <h4 class="team__name">Rafael Ruppel</h4>
+            <p class="team__role">founder e advisor</p>
+
+            <p class="team__subtitle">20+ anos em e-Commerce. Ex-VP da Salesforce.</p>
+
+            <p class="team__description">Fundador e ex-CEO da Atonit, primeira empresa da América Latina adquirida pela Salesforce. Ex-VP de Product Management na Salesforce.</p>
+          </div>
+        </swiper-slide>
+
+        <swiper-slide>
+          <div class="team__card">
+            <img src="/images/2026/placeholder.png" alt="">
+
+            <h4 class="team__name">Rafael Ruppel</h4>
+            <p class="team__role">founder e advisor</p>
+
+            <p class="team__subtitle">20+ anos em e-Commerce. Ex-VP da Salesforce.</p>
+
+            <p class="team__description">Fundador e ex-CEO da Atonit, primeira empresa da América Latina adquirida pela Salesforce. Ex-VP de Product Management na Salesforce.</p>
+          </div>
+        </swiper-slide>
+
+        <swiper-slide>
+          <div class="team__card">
+            <img src="/images/2026/placeholder.png" alt="">
+
+            <h4 class="team__name">Rafael Ruppel</h4>
+            <p class="team__role">founder e advisor</p>
+
+            <p class="team__subtitle">20+ anos em e-Commerce. Ex-VP da Salesforce.</p>
+
+            <p class="team__description">Fundador e ex-CEO da Atonit, primeira empresa da América Latina adquirida pela Salesforce. Ex-VP de Product Management na Salesforce.</p>
+          </div>
+        </swiper-slide>
+      </SwiperSlider>
+    </div>
+
   </div>
 </section>
+
+<style lang="scss">
+
+  .team__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing);
+  }
+
+  .team__name {
+    color: var(--pink);
+  }
+
+  .team__role {
+
+  }
+
+  .team__subtitle {
+
+  }
+
+  .team__description {
+    color: var(--medium-gray);
+    line-height: 1.4em;
+  }
+
+</style>

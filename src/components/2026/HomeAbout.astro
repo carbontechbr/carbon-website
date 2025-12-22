@@ -15,52 +15,52 @@ import ButtonArrow from "./common/ButtonArrow.astro"
       <p class="title-description">Na Carbon Tech, unimos experiência prática e visão estratégica para criar soluções que geram impacto real com agilidade, inteligência e foco em resultado.</p>
     </header>
 
-    <SwiperSlider 
-      options={{
-        slidesPerView: 5,
-        navigation: true,
-        breakpoints: {
-          1280: {
-            slidesPerView: 4,
-            spaceBetween: 40,
+    <div class="aboutCarbon__slider">
+      <SwiperSlider 
+        options={{
+          centeredSlides: true,
+          slidesPerView: 1,
+          spaceBetween: 10,
+          breakpoints: {
+            768: {
+              slidesPerView: 2,
+              centeredSlides: false
+            },
+            1200: {
+              slidesPerView: 3,
+              spaceBetween: 30,
+              centeredSlides: false
+            }
           }
-        }
-      }}
-    >
-      <swiper-slide>
-        <div class="aboutCarbon__card">
-          <img src="/images/2026/sobre-ilustracao-1.svg" alt="">
-          <h3>Experiência que constrói confiança</h3>
-          <p>+15 anos atuando com Salesforce e e-commerce. Cases como Natura, Audi, Cacau Show e Havaianas.</p>
-        </div>
-      </swiper-slide>
+        }}
+      >
+        <swiper-slide>
+          <article class="aboutCarbon__card">
+            <img src="/images/2026/sobre-ilustracao-1.svg" alt="">
+            <h3 class="aboutCarbon__cardTitle">Experiência que constrói confiança</h3>
+            <p class="aboutCarbon__cardDescription">+15 anos atuando com Salesforce e e-commerce. Cases como Natura, Audi, Cacau Show e Havaianas.</p>
+          </article>
+        </swiper-slide>
 
-      <swiper-slide>
-        <div class="aboutCarbon__card">
-          <img src="/images/2026/sobre-ilustracao-1.svg" alt="">
-          <h3>Experiência que constrói confiança</h3>
-          <p>+15 anos atuando com Salesforce e e-commerce. Cases como Natura, Audi, Cacau Show e Havaianas.</p>
-        </div>
-      </swiper-slide>
+        <swiper-slide>
+          <article class="aboutCarbon__card">
+            <img src="/images/2026/sobre-ilustracao-1.svg" alt="">
+            <h3 class="aboutCarbon__cardTitle">Experiência que constrói confiança</h3>
+            <p class="aboutCarbon__cardDescription">+15 anos atuando com Salesforce e e-commerce. Cases como Natura, Audi, Cacau Show e Havaianas.</p>
+          </article>
+        </swiper-slide>
 
-      <swiper-slide>
-        <div class="aboutCarbon__card">
-          <img src="/images/2026/sobre-ilustracao-1.svg" alt="">
-          <h3>Experiência que constrói confiança</h3>
-          <p>+15 anos atuando com Salesforce e e-commerce. Cases como Natura, Audi, Cacau Show e Havaianas.</p>
-        </div>
-      </swiper-slide>
+        <swiper-slide>
+          <article class="aboutCarbon__card">
+            <img src="/images/2026/sobre-ilustracao-1.svg" alt="">
+            <h3 class="aboutCarbon__cardTitle">Experiência que constrói confiança</h3>
+            <p class="aboutCarbon__cardDescription">+15 anos atuando com Salesforce e e-commerce. Cases como Natura, Audi, Cacau Show e Havaianas.</p>
+          </article>
+        </swiper-slide>
+      </SwiperSlider>
+    </div>
 
-      <swiper-slide>
-        <div class="aboutCarbon__card">
-          <img src="/images/2026/sobre-ilustracao-1.svg" alt="">
-          <h3>Experiência que constrói confiança</h3>
-          <p>+15 anos atuando com Salesforce e e-commerce. Cases como Natura, Audi, Cacau Show e Havaianas.</p>
-        </div>
-      </swiper-slide>
-    </SwiperSlider>
-
-    <ButtonArrow label="Conheça nossas soluções" href="#" />
+    <ButtonArrow label="Quero falar com a Carbon" href="#" cssClass="button-centered" />
 
   </div>
 </section>
@@ -71,10 +71,39 @@ import ButtonArrow from "./common/ButtonArrow.astro"
     text-align: center;
   }
 
+  .aboutCarbon__slider {
+    margin: 24px 0 48px;
+  }
+
   .aboutCarbon__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing);
     padding: var(--spacing);
+    background-color: var(--card-bg);
     border-radius: var(--card-radius);
     box-shadow: var(--box-shadow);
+  }
+
+  .aboutCarbon__cardTitle {
+    font-family: var(--title-font);
+    font-weight: 800;
+    font-size: 24px;
+    line-height: 1.2em;
+    color: var(--pink);
+  }
+
+  .aboutCarbon__cardDescription {
+    color: var(--medium-gray);
+    line-height: 1.4em;
+  }
+
+  @media (screen(xl)) {
+
+    .aboutCarbon__cardTitle {
+      font-size: 32px;
+    }
+
   }
 
 </style>

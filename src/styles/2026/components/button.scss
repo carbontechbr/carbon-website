@@ -3,14 +3,15 @@
   align-items: center;
   gap: 8px;
   padding: 12px 40px;
+  font-weight: var(--anchor-weight);
   color: var(--white);
-  background-color: var(--blue);
-  border: 1px solid var(--blue);
+  background-color: var(--pink);
+  background: var(--pink-gradient);
   border-radius: 50px;
   transition: background-color 250ms;
 
   svg {
-    stroke: var(--pink);
+    stroke: var(--dark-gray);
     transition: stroke 250ms, transform 250ms;
   }
 
@@ -19,15 +20,24 @@
     border-color: var(--pink);
 
     svg {
-      stroke: var(--blue);
+      stroke: var(--white);
       transform: translateX(5px);
     }
   }
 
+  &.button-centered {
+    padding: 16px 40px;
+  }
+
   &.button-outline {
     color: var(--pink);
+    background: initial;
     background-color: transparent;
-    border-color: var(--pink);
+    border: 2px solid var(--pink);
+
+    svg {
+      stroke: var(--pink);
+    }
 
     &:hover {
       svg {
@@ -40,6 +50,5 @@
     width: 100%;
     justify-content: center;
   }
-
   
 }

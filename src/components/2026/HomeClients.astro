@@ -13,77 +13,112 @@ import SwiperSlider from './common/SwiperSlider.astro'
       <p class="title-description">Projetos que combinam tecnologia, estratégia e execução em alto nível.</p>
     </header>
 
-    <SwiperSlider 
-      options={{
-        slidesPerView: 1,
-        navigation: true,
-        breakpoints: {
-          1280: {
-            slidesPerView: 4,
-            spaceBetween: 40,
+    <div class="clients__slider">
+      <SwiperSlider 
+        options={{
+          slidesPerView: 1,
+          spaceBetween: 16,
+          breakpoints: {
+            768: {
+              slidesPerView: 2,
+            },
+            1200: {
+              slidesPerView: 4,
+              //spaceBetween: 40,
+            }
           }
-        }
-      }}
-    >
-      <swiper-slide>
-        <div class="clients__card">
-          <img src="/images/2026/clients/arco.svg" alt="Arco Educação">
-          <p>Implementação completa de Salesforce Commerce e app operacional customizado.</p>
-        </div>
-        
-        <div class="clients__card">
-          <img src="/images/2026/clients/arco.svg" alt="Arco Educação">
-          <p>Implementação completa de Salesforce Commerce e app operacional customizado.</p>
-        </div>
-      </swiper-slide>
+        }}
+      >
+        <swiper-slide>
+          <div class="clients__column">
+            <div class="clients__card">
+              <img class="clients__arco" src="/images/2026/clients/arco.svg" alt="Arco Educação">
+              <p>Implementação completa de Salesforce Commerce e app operacional customizado.</p>
+            </div>
+            
+            <div class="clients__card">
+              <img class="clients__arco" src="/images/2026/clients/arco.svg" alt="Arco Educação">
+              <p>Implementação completa de Salesforce Commerce e app operacional customizado.</p>
+            </div>
+          </div>
+        </swiper-slide>
 
-      <swiper-slide>
-        <div class="clients__card">
-          <img src="/images/2026/clients/arco.svg" alt="Arco Educação">
-          <p>Implementação completa de Salesforce Commerce e app operacional customizado.</p>
-        </div>
-        
-        <div class="clients__card">
-          <img src="/images/2026/clients/arco.svg" alt="Arco Educação">
-          <p>Implementação completa de Salesforce Commerce e app operacional customizado.</p>
-        </div>
-      </swiper-slide>
+        <swiper-slide>
+          <div class="clients__column">
+            <div class="clients__card">
+              <img class="clients__arco" src="/images/2026/clients/arco.svg" alt="Arco Educação">
+              <p>Implementação completa de Salesforce Commerce e app operacional customizado.</p>
+            </div>
+            
+            <div class="clients__card">
+              <img class="clients__arco" src="/images/2026/clients/arco.svg" alt="Arco Educação">
+              <p>Implementação completa de Salesforce Commerce e app operacional customizado.</p>
+            </div>
+          </div>
+        </swiper-slide>
 
-      <swiper-slide>
-        <div class="clients__card">
-          <img src="/images/2026/clients/arco.svg" alt="Arco Educação">
-          <p>Implementação completa de Salesforce Commerce e app operacional customizado.</p>
-        </div>
-        
-        <div class="clients__card">
-          <img src="/images/2026/clients/arco.svg" alt="Arco Educação">
-          <p>Implementação completa de Salesforce Commerce e app operacional customizado.</p>
-        </div>
-      </swiper-slide>
+        <swiper-slide>
+          <div class="clients__column">
+            <div class="clients__card">
+              <img class="clients__arco" src="/images/2026/clients/arco.svg" alt="Arco Educação">
+              <p>Implementação completa de Salesforce Commerce e app operacional customizado.</p>
+            </div>
+            
+            <div class="clients__card">
+              <img class="clients__arco" src="/images/2026/clients/arco.svg" alt="Arco Educação">
+              <p>Implementação completa de Salesforce Commerce e app operacional customizado.</p>
+            </div>
+          </div>
+        </swiper-slide>
 
-      <swiper-slide>
-        <div class="clients__card">
-          <img src="/images/2026/clients/arco.svg" alt="Arco Educação">
-          <p>Implementação completa de Salesforce Commerce e app operacional customizado.</p>
-        </div>
-        
-        <div class="clients__card">
-          <img src="/images/2026/clients/arco.svg" alt="Arco Educação">
-          <p>Implementação completa de Salesforce Commerce e app operacional customizado.</p>
-        </div>
-      </swiper-slide>
-      
-    </SwiperSlider>
+        <swiper-slide>
+          <div class="clients__column">
+            <div class="clients__card">
+              <img class="clients__arco" src="/images/2026/clients/arco.svg" alt="Arco Educação">
+              <p>Implementação completa de Salesforce Commerce e app operacional customizado.</p>
+            </div>
+            
+            <div class="clients__card">
+              <img class="clients__arco" src="/images/2026/clients/arco.svg" alt="Arco Educação">
+              <p>Implementação completa de Salesforce Commerce e app operacional customizado.</p>
+            </div>
+          </div>
+        </swiper-slide>
+      </SwiperSlider>
+    </div>
 
   </div>
 </section>
 
 <style lang="scss">
 
+  .clients__slider {
+    margin: 24px 0 48px;
+  }
+
+  .clients__column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
   .clients__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing);
     padding: var(--spacing);
+    background-color: var(--card-bg);
     border-radius: var(--card-radius);
     box-shadow: var(--box-shadow);
+
+    p {
+      color: var(--medium-gray);
+      line-height: 1.4em;
+    }
+  }
+
+  .clients__arco {
+    max-width: 138px;
   }
 
 </style>

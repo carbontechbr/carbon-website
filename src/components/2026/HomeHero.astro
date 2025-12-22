@@ -46,6 +46,7 @@ import HeroAnimatedElements from "./HeroAnimatedElements.astro"
     position: relative;
     height: 100vh;
     min-height: 800px;
+    margin: 0 0 var(--section-spacing);
     text-align: center;
     background-color: var(--blue);
     background: var(--linear-gradient);
@@ -67,6 +68,8 @@ import HeroAnimatedElements from "./HeroAnimatedElements.astro"
   }
 
   .phones {
+    display: none !important; // temp
+
     .phone {
       position: absolute;
       bottom: 0;

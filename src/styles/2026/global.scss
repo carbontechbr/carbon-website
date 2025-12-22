@@ -8,7 +8,10 @@
   --blue: #00003F;
   --neutral-blue: #4C4C78;
 
-  
+  --gray-border: #D6DBE4;
+
+  --medium-gray: #5E6573;
+
   --dark-gray: #1E232B;
   --dark-gray-border: #3F4552;
 
@@ -20,18 +23,26 @@
   --box-shadow: 0px 0px 60px -16px #29293433;
 
   --spacing: 24px;
+  --large-spacing: 32px;
   --section-spacing: 54px;
+
+  --title-font: "Epilogue", sans-serif;
+  --detail-font: "Sometype Mono", monospace;
 
   --font-size-mobile: 16px;
   --font-size-desktop: 20px;
 
+  --default-weight: 400;
+  --anchor-weight: 600;
+
+  --card-bg: #F5F7FA;
   --card-radius: 16px;
 }
 
 html {
-  font-family: "Sometype Mono", monospace;
+  font-family: "Open Sans", sans-serif;;
   font-optical-sizing: auto;
-  font-weight: 500;
+  font-weight: var(--default-weight);
   font-style: normal;
   line-height: 1;
   scroll-behavior: smooth;

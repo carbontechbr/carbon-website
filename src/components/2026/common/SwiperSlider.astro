@@ -10,16 +10,29 @@ const { class: className, options = {} } = Astro.props;
 // Configurações Globais (Padrão para todos os sliders)
 const globalDefaults = {
   slidesPerView: 1,
-  spaceBetween: 20,
   pagination: { clickable: true },
+  navigation: false,
   breakpoints: {
-    768: { slidesPerView: 2 },
-    1024: { slidesPerView: 3 }
+    768: { slidesPerView: 2, centeredSlides: false },
+    1024: { slidesPerView: 3, centeredSlides: false }
   },
   injectStyles: [
     `
+    .swiper {
+      --swiper-pagination-bottom: -3px;
+    }
+
+    .swiper {
+          margin: 0 -30px; 
+          padding: 30px;
+      }
+
     .swiper-button-next, .swiper-button-prev { color: var(--pink); }
     .swiper-pagination-bullet-active { background: var(--pink); }
+
+    @media (min-width: 768px) {
+      
+    }
     `
   ]
 };
