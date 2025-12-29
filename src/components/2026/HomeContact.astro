@@ -5,11 +5,11 @@ import WhatsAppIcon from "./icons/WhatsAppIcon.astro"
 import MapIcon from "./icons/MapIcon.astro"
 ---
 
-<section id="carbonContact" class="section homeContact" aria-labelledby="carbonContact-heading">
+<section id="carbonContact" class="section homeContact scroll-viewport" aria-labelledby="carbonContact-heading">
   <div class="container">
 
     <div class="homeContact__columns">
-      <div class="homeContact__left">
+      <div class="homeContact__left animate-viewport">
 
         <header class="section-header">
           <span class="tag">contato</span>
@@ -39,7 +39,7 @@ import MapIcon from "./icons/MapIcon.astro"
         </ul>
 
       </div>
-      <div class="homeContact__right">
+      <div class="homeContact__right animate-viewport">
 
         <ContactForm />
 
@@ -81,6 +81,7 @@ import MapIcon from "./icons/MapIcon.astro"
     .homeContact {
       .section-header {
         align-items: flex-start;
+        text-align: left;
       }
     }
 

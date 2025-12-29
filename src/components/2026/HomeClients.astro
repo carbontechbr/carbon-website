@@ -2,18 +2,19 @@
 import SwiperSlider from './common/SwiperSlider.astro'
 ---
 
-<section id="clients" class="section clients" aria-labelledby="clients-heading">
+<section id="clients" class="section clients scroll-viewport" aria-labelledby="clients-heading">
   <div class="container">
 
-    <header class="section-header">
+    <header class="section-header animate-viewport">
       <span class="tag">clientes</span>
       <h2 id="clients-heading" class="title-large">
-        Algumas das marcas que já confiaram em nós
+        <span>Algumas das marcas que já</span>
+        <span>confiaram em nós</span>
       </h2>
       <p class="title-description">Projetos que combinam tecnologia, estratégia e execução em alto nível.</p>
     </header>
 
-    <div class="clients__slider">
+    <div class="clients__slider animate-viewport">
       <SwiperSlider 
         options={{
           slidesPerView: 1,
@@ -32,13 +33,13 @@ import SwiperSlider from './common/SwiperSlider.astro'
         <swiper-slide>
           <div class="clients__column">
             <div class="clients__card">
-              <img class="clients__arco" src="/images/2026/clients/arco.svg" alt="Arco Educação">
-              <p>Implementação completa de Salesforce Commerce e app operacional customizado.</p>
+              <img class="clients__arco" src="/images/2026/clients/audi.svg" alt="Arco Educação">
+              <p>Arquitetura e replanejamento de sistemas digitais regionais.</p>
             </div>
             
             <div class="clients__card">
-              <img class="clients__arco" src="/images/2026/clients/arco.svg" alt="Arco Educação">
-              <p>Implementação completa de Salesforce Commerce e app operacional customizado.</p>
+              <img class="clients__arco" src="/images/2026/clients/loccitane.svg" alt="Arco Educação">
+              <p>Consultoria e aprimoramento de performance em canais digitais.</p>
             </div>
           </div>
         </swiper-slide>
@@ -51,8 +52,8 @@ import SwiperSlider from './common/SwiperSlider.astro'
             </div>
             
             <div class="clients__card">
-              <img class="clients__arco" src="/images/2026/clients/arco.svg" alt="Arco Educação">
-              <p>Implementação completa de Salesforce Commerce e app operacional customizado.</p>
+              <img class="clients__arco" src="/images/2026/clients/tramontina.svg" alt="Arco Educação">
+              <p>Desenvolvimento de soluções para e-commerce e integração logística.</p>
             </div>
           </div>
         </swiper-slide>
@@ -60,13 +61,13 @@ import SwiperSlider from './common/SwiperSlider.astro'
         <swiper-slide>
           <div class="clients__column">
             <div class="clients__card">
-              <img class="clients__arco" src="/images/2026/clients/arco.svg" alt="Arco Educação">
-              <p>Implementação completa de Salesforce Commerce e app operacional customizado.</p>
+              <img class="clients__arco" src="/images/2026/clients/natura.svg" alt="Arco Educação">
+              <p>Otimização de experiências digitais e jornadas de compra integradas.</p>
             </div>
             
             <div class="clients__card">
-              <img class="clients__arco" src="/images/2026/clients/arco.svg" alt="Arco Educação">
-              <p>Implementação completa de Salesforce Commerce e app operacional customizado.</p>
+              <img class="clients__arco" src="/images/2026/clients/enel.svg" alt="Arco Educação">
+              <p>Suporte digital e otimização de jornadas de clientes corporativos.</p>
             </div>
           </div>
         </swiper-slide>
@@ -74,13 +75,13 @@ import SwiperSlider from './common/SwiperSlider.astro'
         <swiper-slide>
           <div class="clients__column">
             <div class="clients__card">
-              <img class="clients__arco" src="/images/2026/clients/arco.svg" alt="Arco Educação">
-              <p>Implementação completa de Salesforce Commerce e app operacional customizado.</p>
+              <img class="clients__arco" src="/images/2026/clients/cacau-show.svg" alt="Arco Educação">
+              <p>Design e automação de fluxos de atendimento e vendas online.</p>
             </div>
             
             <div class="clients__card">
-              <img class="clients__arco" src="/images/2026/clients/arco.svg" alt="Arco Educação">
-              <p>Implementação completa de Salesforce Commerce e app operacional customizado.</p>
+              <img class="clients__arco" src="/images/2026/clients/havaianas.svg" alt="Arco Educação">
+              <p>Desenvolvimento de soluções para e-commerce e integração logística.</p>
             </div>
           </div>
         </swiper-slide>
@@ -119,6 +120,14 @@ import SwiperSlider from './common/SwiperSlider.astro'
 
   .clients__arco {
     max-width: 138px;
+  }
+
+  @media (screen(xl)) {
+
+    .clients__slider {
+      margin: 24px 0 0;
+    }
+
   }
 
 </style>

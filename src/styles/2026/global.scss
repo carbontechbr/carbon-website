@@ -1,3 +1,4 @@
+@import "./components/animations";
 @import "./components/section";
 @import "./components/title";
 @import "./components/tag";
@@ -7,6 +8,7 @@
 :root {
   --blue: #00003F;
   --neutral-blue: #4C4C78;
+  --light-blue: #F5F7FA;
 
   --gray-border: #D6DBE4;
 
@@ -24,7 +26,7 @@
 
   --spacing: 24px;
   --large-spacing: 32px;
-  --section-spacing: 54px;
+  --section-spacing: 80px;
 
   --title-font: "Epilogue", sans-serif;
   --detail-font: "Sometype Mono", monospace;
@@ -35,8 +37,10 @@
   --default-weight: 400;
   --anchor-weight: 600;
 
-  --card-bg: #F5F7FA;
+  --card-bg: var(--light-blue);
   --card-radius: 16px;
+
+  --button-shadow: 0px 6px 24px -4px #1E232B40;
 }
 
 html {

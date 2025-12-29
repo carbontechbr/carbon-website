@@ -1,0 +1,111 @@
+---
+import ButtonArrow from "./common/ButtonArrow.astro"
+---
+
+
+<section id="homeWhatsApp" class="section homeWhatsApp scroll-viewport" aria-labelledby="homeWhatsApp-heading">
+  <div class="container">
+
+    <div class="homeWhatsApp__wrapper">
+      <div class="homeWhatsApp__column animate-viewport">
+        <img class="homeWhatsApp__img" src="/images/2026/whatsapp-phone.png" alt="">
+      </div>
+      <div class="homeWhatsApp__column animate-viewport">
+
+        <header class="section-header">
+          <span class="tag">whatsapp commerce</span>
+          <h2 id="homeWhatsApp-heading" class="title-large">
+            Evolua o seu e-commerce com WhatsApp Commerce
+          </h2>
+          <p class="title-description">A solução WhatsApp for Commerce permite que você interaja diretamente com seus clientes de forma rápida e eficiente. Aumente suas vendas e melhore a experiência do usuário com comunicação instantânea.</p>
+        </header>
+
+        <ul class="homeWhatsApp__list">
+          <li>
+            <img src="/images/2026/whatsapp-icone-1.svg" alt="">
+            <div>
+              <span class="title-small">Interação Rápida</span>
+              <span class="title-description">Converse com seus clientes onde eles estão, no WhatsApp.</span>
+            </div>
+          </li>
+          <li>
+            <img src="/images/2026/whatsapp-icone-1.svg" alt="">
+            <div>
+              <span class="title-small">Interação Rápida</span>
+              <span class="title-description">Converse com seus clientes onde eles estão, no WhatsApp.</span>
+            </div>
+          </li>
+        </ul>
+
+        <ButtonArrow label="Quero falar com a Carbon" href="#" cssClass="button-centered" />
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style lang="scss">
+
+  .homeWhatsApp {
+    background-color: var(--light-blue);
+  }
+
+  .homeWhatsApp__wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--large-spacing);
+  }
+
+  .homeWhatsApp__img {
+    margin: 0 auto;
+  }
+
+  .homeWhatsApp__list {
+    margin: var(--large-spacing) 0;
+
+    li {
+      display: flex;
+      gap: var(--spacing);
+      align-items: center;
+      margin: var(--spacing) 0;
+      padding: var(--spacing);
+      background-color: white;
+      border-radius: var(--card-radius);
+      box-shadow: var(--box-shadow);
+    }
+
+    span {
+      display: block;
+
+      &:first-child {
+        margin: 0 0 4px;
+      }
+    }
+  }
+
+  @media (screen(xl)) {
+
+    .homeWhatsApp__wrapper {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .homeWhatsApp__column {
+      .section-header {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      &:first-child {
+        flex: 1 1 30%;
+      }
+
+      &:last-child {
+        flex: 1 1 70%;
+      }
+    }
+
+  }
+
+</style>

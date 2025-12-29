@@ -18,21 +18,16 @@ import CarbonLogo from "./common/CarbonLogo.astro";
               <a href="">A Carbon</a>
             </li>
             <li>
-              <a href="">Nossas Soluções</a>
-              <ul>
-                <li>
-                  <a href=""><span>→</span> Whatsapp Commerce</a>
-                </li>
-                <li>
-                  <a href=""><span>→</span> AI Agents</a>
-                </li>
-                <li>
-                  <a href=""><span>→</span> Consultoria</a>
-                </li>
-              </ul>
+              <a href="">Whatsapp Commerce</a>
             </li>
             <li>
-              <a href="">Entre em contato</a>
+              <a href="">Clientes</a>
+            </li>
+            <li>
+              <a href="">Diretoria</a>
+            </li>
+            <li>
+              <a href="">Contato</a>
             </li>
           </ul>
         </nav>
@@ -122,12 +117,17 @@ import CarbonLogo from "./common/CarbonLogo.astro";
 
       & > ul {
         display: flex;
-        gap: calc(var(--spacing) * 4);
+        gap: calc(var(--spacing) * 2);
+      }
+
+      a {
+        font-family: var(--detail-font);
       }
     }
 
     .footer__bottom {
       span {
+        font-family: var(--detail-font);
         font-size: 16px;
       }
     }

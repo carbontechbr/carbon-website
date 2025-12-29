@@ -15,6 +15,12 @@
   font-size: 24px;
 }
 
+.title-small {
+  @extend .title;
+
+  font-size: 18px;
+}
+
 .title-description {
   font-weight: 600;
   color: var(--medium-gray);
@@ -24,6 +30,10 @@
 
   .title-large {
     font-size: 56px;
+  }
+
+  .title-small {
+    font-size: 20px;
   }
 
 }

@@ -22,3 +22,24 @@ const { currentLocale } = Astro;
 <style lang="scss" is:global>
 	@import '@/styles/2026/global.scss';
 </style>
+
+<script>
+  const initScrollObserver = () => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible-viewport');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    document.querySelectorAll('.scroll-viewport').forEach((el) => {
+      observer.observe(el);
+    });
+  };
+
+  initScrollObserver();
+</script>

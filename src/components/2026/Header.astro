@@ -149,9 +149,13 @@ import ButtonArrow from "./common/ButtonArrow.astro";
 
     const header = document.querySelector('.header');
     if (header) {
-      window.addEventListener('scroll', function() {
+      const toggleStickyHeader = () => {
         header.classList.toggle('header-sticky', window.scrollY > 0);
-      });
+      };
+
+      window.addEventListener('scroll', toggleStickyHeader);
+
+      toggleStickyHeader();
     }
   });
 </script>

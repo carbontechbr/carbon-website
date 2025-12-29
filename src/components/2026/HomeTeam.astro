@@ -2,10 +2,10 @@
 import SwiperSlider from './common/SwiperSlider.astro'
 ---
 
-<section id="team" class="section team" aria-labelledby="team-heading">
+<section id="team" class="section team scroll-viewport" aria-labelledby="team-heading">
   <div class="container">
 
-    <header class="section-header">
+    <header class="section-header animate-viewport">
       <span class="tag">quem somos</span>
       <h2 id="team-heading" class="title-large">
         Nossa experiente liderança
@@ -13,84 +13,101 @@ import SwiperSlider from './common/SwiperSlider.astro'
       <p class="title-description">Os desafios da liderança tecnológica no centro da transformação digital</p>
     </header>
 
-    <div class="team__slider">
+    <div class="team__slider animate-viewport">
       <SwiperSlider 
         options={{
           slidesPerView: 1,
           spaceBetween: 16,
           breakpoints: {
-            768: {
-              slidesPerView: 2,
+            680: {
+              slidesPerView: 2
+            },
+            1024: {
+              slidesPerView: 3
             },
             1200: {
-              slidesPerView: 5
+              slidesPerView: 4
+            },
+            1280: {
+              slidesPerView: 5,
+              spaceBetween: 48
             }
           }
         }}
       >
         <swiper-slide>
-          <div class="team__card">
-            <img src="/images/2026/placeholder.png" alt="">
+          <article class="team__card">
+            <img src="/images/2026/placeholder.png" alt="Rafael Ruppel">
 
-            <h4 class="team__name">Rafael Ruppel</h4>
-            <p class="team__role">founder e advisor</p>
+            <header class="team__header">
+              <h4 class="team__name">Rafael Ruppel</h4>
+              <p class="team__role">founder e advisor</p>
+            </header>
 
             <p class="team__subtitle">20+ anos em e-Commerce. Ex-VP da Salesforce.</p>
 
             <p class="team__description">Fundador e ex-CEO da Atonit, primeira empresa da América Latina adquirida pela Salesforce. Ex-VP de Product Management na Salesforce.</p>
-          </div>
+          </article>
         </swiper-slide>
 
         <swiper-slide>
-          <div class="team__card">
-            <img src="/images/2026/placeholder.png" alt="">
+          <article class="team__card">
+            <img src="/images/2026/placeholder.png" alt="Vitor Santos">
 
-            <h4 class="team__name">Rafael Ruppel</h4>
-            <p class="team__role">founder e advisor</p>
+            <header class="team__header">
+              <h4 class="team__name">Vitor Santos</h4>
+              <p class="team__role">founder e ceo</p>
+            </header>
 
-            <p class="team__subtitle">20+ anos em e-Commerce. Ex-VP da Salesforce.</p>
+            <p class="team__subtitle">Especialista em produtos digitais e liderança técnica.</p>
 
-            <p class="team__description">Fundador e ex-CEO da Atonit, primeira empresa da América Latina adquirida pela Salesforce. Ex-VP de Product Management na Salesforce.</p>
-          </div>
+            <p class="team__description">Responsável pelo desenvolvimento do marketplace da Atonit. Ex-Gerente de Engenharia na Salesforce, com experiência internacional na gestão de times de alta performance.</p>
+          </article>
         </swiper-slide>
 
         <swiper-slide>
-          <div class="team__card">
-            <img src="/images/2026/placeholder.png" alt="">
+          <article class="team__card">
+            <img src="/images/2026/placeholder.png" alt="Peterson Camargo">
 
-            <h4 class="team__name">Rafael Ruppel</h4>
-            <p class="team__role">founder e advisor</p>
+            <header class="team__header">
+              <h4 class="team__name">Peterson Camargo</h4>
+              <p class="team__role">founder e cto</p>
+            </header>
 
-            <p class="team__subtitle">20+ anos em e-Commerce. Ex-VP da Salesforce.</p>
+            <p class="team__subtitle">15+ anos em tecnologia e e-Commerce.</p>
 
-            <p class="team__description">Fundador e ex-CEO da Atonit, primeira empresa da América Latina adquirida pela Salesforce. Ex-VP de Product Management na Salesforce.</p>
-          </div>
+            <p class="team__description">Fundador e ex-CTO da Atonit. Pioneiro em Salesforce Commerce no Brasil. Ex-Diretor de Engenharia na Salesforce Commerce Cloud.</p>
+          </article>
         </swiper-slide>
 
         <swiper-slide>
-          <div class="team__card">
-            <img src="/images/2026/placeholder.png" alt="">
+          <article class="team__card">
+            <img src="/images/2026/placeholder.png" alt="Guilherme Serrano">
 
-            <h4 class="team__name">Rafael Ruppel</h4>
-            <p class="team__role">founder e advisor</p>
+            <header class="team__header">
+              <h4 class="team__name">Guilherme Serrano</h4>
+              <p class="team__role">founder e advisor</p>
+            </header>
 
-            <p class="team__subtitle">20+ anos em e-Commerce. Ex-VP da Salesforce.</p>
+            <p class="team__subtitle">Executivo com sólida carreira global em Finanças.</p>
 
-            <p class="team__description">Fundador e ex-CEO da Atonit, primeira empresa da América Latina adquirida pela Salesforce. Ex-VP de Product Management na Salesforce.</p>
-          </div>
+            <p class="team__description">Ex-Diretor Financeiro na P&G e ex-CFO Regional na Reckitt em Dubai. Hoje atua como CFO Regional (Europa, África e Oriente Médio) na Valvoline | Aramco.</p>
+          </article>
         </swiper-slide>
 
         <swiper-slide>
-          <div class="team__card">
-            <img src="/images/2026/placeholder.png" alt="">
+          <article class="team__card">
+            <img src="/images/2026/placeholder.png" alt="Nils A. Radsak">
 
-            <h4 class="team__name">Rafael Ruppel</h4>
-            <p class="team__role">founder e advisor</p>
+            <header class="team__header">
+              <h4 class="team__name">Nils A. Radsak</h4>
+              <p class="team__role">partner e advisor</p>
+            </header>
 
-            <p class="team__subtitle">20+ anos em e-Commerce. Ex-VP da Salesforce.</p>
+            <p class="team__subtitle">C-Level Executive nos setores Automotivo e de Manufatura.</p>
 
-            <p class="team__description">Fundador e ex-CEO da Atonit, primeira empresa da América Latina adquirida pela Salesforce. Ex-VP de Product Management na Salesforce.</p>
-          </div>
+            <p class="team__description">Ex-CDIO da Audi no Brasil/América Latina e ex-Head Salesforce para as Américas no Grupo Volkswagen. Atualmente é Founder & CEO da Konekta Consulting.</p>
+          </article>
         </swiper-slide>
       </SwiperSlider>
     </div>
@@ -100,27 +117,58 @@ import SwiperSlider from './common/SwiperSlider.astro'
 
 <style lang="scss">
 
+  .team {
+    background-color: var(--light-blue);
+  }
+
+  .team__slider {
+    margin: 24px 0 0;
+  }
+
   .team__card {
     display: flex;
     flex-direction: column;
     gap: var(--spacing);
+    font-size: 16px;
+
+    img {
+      max-width: 240px;
+    }
+  }
+
+  .team__header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
 
   .team__name {
+    font-size: 18px;
+    font-weight: 600;
     color: var(--pink);
   }
 
   .team__role {
-
+    font-weight: 600;
+    color: var(--medium-gray);
   }
 
   .team__subtitle {
-
+    font-weight: 700;
+    color: var(--dark-gray-border);
   }
 
   .team__description {
     color: var(--medium-gray);
     line-height: 1.4em;
+  }
+
+  @media (screen(xl)) {
+
+    .team__name {
+      font-size: 24px;
+    }
+
   }
 
 </style>
