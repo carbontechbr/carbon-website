@@ -1,38 +1,62 @@
 ---
 import HeroAnimatedElements from "./HeroAnimatedElements.astro"
+import WhatsAppIcon2 from "./icons/WhatsAppIcon2.astro"
 ---
 
-<section id="homeHero" class="section homeHero" aria-labelledby="homeHero-heading">
+<section id="homeHero" class="section homeHero scroll-viewport" aria-labelledby="homeHero-heading">
 
   <div class="container">
 
     <div class="homeHero__content">
-      <header class="section-header">
-        <h1 id="homeHero-heading" class="title-large">Soluções inteligentes para destravar o potencial do seu e-commerce</h1>
-        <p class="title-description">Na Carbon Tech, combinamos design, IA e Salesforce para impulsionar vendas com eficiência e clareza.</p>
+      <header class="section-header animate-viewport">
+        <h1 id="homeHero-heading" class="title-large">Soluções integradas para acelerar a transformação digital</h1>
+        <p class="title-description">Do diagnóstico à sustentação, atuamos em todas as fases do ciclo digital com uma abordagem prática, consultiva e adaptável.</p>
       </header>
     </div>
 
     <div class="phones">
 
-      <div class="phone phone--left">
+      <div class="phone">
+        <img class="animate-viewport" src="/images/2026/home-hero-phone.png" alt="">
 
-        <div class="tooltip">
-          <p>Vendas no Whatsapp</p>
-          <p>Um canal de vendas completo, direto na conversa.</p>
+        <div class="tooltip tooltip--topLeft animate-viewport">
+          <div class="tooltip__card">
+            <div>
+              <WhatsAppIcon2 />
+            </div>
+            <div>
+              <span>Vendas no Whatsapp</span>
+              <span>Um canal de vendas completo, direto na conversa.</span>
+            </div>
+          </div>
         </div>
 
-        <img src="/images/2026/home-cover-phone1.png" alt="">
-
-      </div>
-      
-      <div class="phone phone--right">
-        <div class="tooltip">
-          <p>Agentes de IA para conversão</p>
-          <p>Automação inteligente para escalar vendas com personalização.</p>
+        <div class="tooltip tooltip--bottomLeft animate-viewport">
+          <div class="tooltip__card">
+            <div>
+              <WhatsAppIcon2 />
+            </div>
+            <div>
+              <span>Vendas no Whatsapp</span>
+              <span>Um canal de vendas completo, direto na conversa.</span>
+            </div>
+          </div>
         </div>
 
-        <img src="/images/2026/home-cover-phone2.png" alt="">
+        <div class="tooltip tooltip--right animate-viewport">
+          <div class="tooltip__card">
+            <div>
+              <WhatsAppIcon2 />
+            </div>
+            <div>
+              <span>Vendas no Whatsapp</span>
+              <span>Um canal de vendas completo, direto na conversa.</span>
+            </div>
+          </div>
+        </div>
+
+        
+
       </div>
 
     </div>
@@ -43,9 +67,6 @@ import HeroAnimatedElements from "./HeroAnimatedElements.astro"
 <style lang="scss">
 
   .homeHero {
-    position: relative;
-    height: 100vh;
-    min-height: 800px;
     text-align: center;
     background-color: var(--blue);
     background: var(--linear-gradient);
@@ -62,68 +83,190 @@ import HeroAnimatedElements from "./HeroAnimatedElements.astro"
   .homeHero__content {
     display: flex;
     align-items: center;
-    height: calc(100vh - 730px);
-    min-height: 180px;
+    margin-top: var(--large-spacing);
+
+    .section-header {
+      margin: 0 auto;
+    }
+
+    .title-large {
+      max-width: 660px;
+    }
+
+    .title-description {
+      max-width: 580px;
+    }
   }
 
   .phones {
-    display: none !important; // temp
-
     .phone {
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing);
+      margin: var(--large-spacing) 0 0;
 
-      .tooltip {
-        position: absolute;
-        width: 400px;
-        padding: 20px;
-        background-color: var(--white);
-        border-radius: 16px;
+      img {
+        display: none;
+      }
+    } 
+  }
 
-        //box-shadow: 0px 8px 8px -4px #00000008;
-        box-shadow: 0px 20px 24px -4px #00000014;
+  .tooltip {
+    
+  }
+
+  .tooltip__card {
+    display: flex;
+    gap: var(--spacing);
+    align-items: center;
+    margin: 0 0 4px;
+    padding: var(--spacing);
+    background-color: var(--white);
+    border-radius: 16px;
+    box-shadow: 0px 20px 24px -4px #00000014;
+
+    span {
+      display: block;
+      text-align: left;
+
+      &:first-child {
+        font-size: 18px;
+        margin: 0 0 8px;
       }
 
-      &--left {
-        animation: moveToLeft 2s ease-in-out forwards;
+      &:last-child {
+        font-size: 16px;
+        line-height: 1.2em;
+        color: var(--medium-gray);
+      }
+    }
+  }
 
-        .tooltip {
-          top: -10px;
-          left: -60px;
+  @media (screen(lg)) {
+
+    .homeHero {
+      position: relative;
+      height: 100vh;
+      min-height: 800px;
+    }
+
+    .homeHero__content {
+      height: calc(100vh - 550px);
+      min-height: 180px;
+      margin-top: 0;
+    }
+
+    .phones {
+      .phone {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        //transform: translateX(-50%);
+
+        transform: translateX(-50%) scale(0.8);
+        transform-origin: bottom;
+
+        img {
+          display: block;
+          max-width: 600px;
+        }
+      } 
+    }
+
+    .tooltip {
+      position: absolute;
+      z-index: 2;
+
+      &:after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 80px;
+        background-image: url('/images/2026/hero-arrow.svg');
+        background-size: contain;
+        background-repeat: no-repeat;
+      }
+
+      &--topLeft {
+        top: 0;
+        left: -300px;
+
+        &:after {
+          margin-left: auto;
+          margin-right: 60px;
+        }
+      }
+
+      &--bottomLeft {
+        bottom: 10px;
+        left: -200px;
+
+        &:after {
+          margin: 0 auto;
         }
       }
 
       &--right {
-        animation: moveToRight 2s ease-in-out forwards;
+        top: 160px;
+        right: -260px;
 
-        .tooltip {
-          top: -30px;
-          right: -40px;
+        &:after {
+          margin-left: 36px;
+          background-image: url('/images/2026/hero-arrow-right.svg');
         }
       }
     }
 
-    
+    .tooltip__card {
+      width: 400px;
+    }
+
   }
 
-  @keyframes moveToLeft {
-    0% {
-      transform: translateX(-50%);
-    }
-    100% {
-      transform: translateX(-95%);
-    }
-  }
+  @media (screen(xl)) {
 
-  @keyframes moveToRight {
-    0% {
-      transform: translateX(-50%);
+    .homeHero {
+      min-height: 940px;
+      padding-top: 130px;
     }
-    100% {
-      transform: translateX(-5%);
+
+    .homeHero__content {
+      height: calc(100vh - 740px);
+
+      .title-large {
+        max-width: 980px;
+      }
+
+      .title-description {
+        max-width: 700px;
+      }
     }
+
+    .phones {
+      .phone {
+        transform: translateX(-50%) scale(1);
+      }
+    }
+
+    .tooltip {
+      &:after {
+        width: 100px;
+        height: 100px;
+      }
+
+      &--topLeft {
+        left: -320px;
+      }
+
+      &--bottomLeft {
+        left: -220px;
+      }
+
+      &--right {
+        right: -320px;
+      }
+    }
+
   }
 
 </style>

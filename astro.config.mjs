@@ -15,5 +15,8 @@ export default defineConfig({
     fallback: {
       en: 'pt'
     }
+  },
+  devToolbar: {
+    enabled: false
   }
 });
