@@ -9,7 +9,7 @@ import ButtonArrow from "./common/ButtonArrow.astro"
     <header class="section-header animate-viewport">
       <span class="tag">sobre a carbon</span>
       <h2 id="aboutCarbon-heading" class="title-large">
-        <span>Especialistas em E-commerce.</span>
+        <span>Especialistas em Tecnologia.</span>
         <span>Parceiros na transformação digital.</span>
       </h2>
       <p class="title-description">Na Carbon Tech, unimos experiência prática e visão estratégica para criar soluções que geram impacto real com agilidade, inteligência e foco em resultado.</p>
@@ -45,7 +45,10 @@ import ButtonArrow from "./common/ButtonArrow.astro"
         <swiper-slide>
           <article class="aboutCarbon__card">
             <img src="/images/2026/sobre-ilustracao-2.svg" alt="">
-            <h3 class="aboutCarbon__cardTitle">Time sênior, execução ágil</h3>
+            <h3 class="aboutCarbon__cardTitle">
+              <span>Time sênior,</span>
+              <span>execução ágil</span>
+            </h3>
             <p class="aboutCarbon__cardDescription">Equipe pequena, qualificada e próxima. Entregas com profundidade e velocidade.</p>
           </article>
         </swiper-slide>
@@ -72,6 +75,10 @@ import ButtonArrow from "./common/ButtonArrow.astro"
   .aboutCarbon {
     text-align: center;
     overflow: hidden;
+
+    .title-description {
+      max-width: 1000px;
+    }
   }
 
   .aboutCarbon__slider {
@@ -82,10 +89,15 @@ import ButtonArrow from "./common/ButtonArrow.astro"
     display: flex;
     flex-direction: column;
     gap: var(--spacing);
+    height: 100%;
     padding: var(--spacing);
     background-color: var(--card-bg);
     border-radius: var(--card-radius);
     box-shadow: var(--box-shadow);
+
+    img {
+      max-height: 240px;
+    }
   }
 
   .aboutCarbon__cardTitle {
@@ -94,6 +106,10 @@ import ButtonArrow from "./common/ButtonArrow.astro"
     font-size: 24px;
     line-height: 1.2em;
     color: var(--pink);
+
+    span {
+      display: block;
+    }
   }
 
   .aboutCarbon__cardDescription {

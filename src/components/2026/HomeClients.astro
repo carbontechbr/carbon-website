@@ -8,8 +8,8 @@ import SwiperSlider from './common/SwiperSlider.astro'
     <header class="section-header animate-viewport">
       <span class="tag">clientes</span>
       <h2 id="clients-heading" class="title-large">
-        <span>Algumas das marcas que já</span>
-        <span>confiaram em nós</span>
+        <span>Algumas das marcas com quem</span>
+        <span>construímos soluções digitais</span>
       </h2>
       <p class="title-description">Projetos que combinam tecnologia, estratégia e execução em alto nível.</p>
     </header>
@@ -33,12 +33,16 @@ import SwiperSlider from './common/SwiperSlider.astro'
         <swiper-slide>
           <div class="clients__column">
             <div class="clients__card">
-              <img class="clients__arco" src="/images/2026/clients/audi.svg" alt="Arco Educação">
+              <div class="clients__logo">
+                <img class="clients__audi" src="/images/2026/clients/audi.svg" alt="Arco Educação">
+              </div>
               <p>Arquitetura e replanejamento de sistemas digitais regionais.</p>
             </div>
             
             <div class="clients__card">
-              <img class="clients__arco" src="/images/2026/clients/loccitane.svg" alt="Arco Educação">
+              <div class="clients__logo">
+                <img class="clients__loccitane" src="/images/2026/clients/loccitane.svg" alt="Arco Educação">
+              </div>
               <p>Consultoria e aprimoramento de performance em canais digitais.</p>
             </div>
           </div>
@@ -47,12 +51,16 @@ import SwiperSlider from './common/SwiperSlider.astro'
         <swiper-slide>
           <div class="clients__column">
             <div class="clients__card">
-              <img class="clients__arco" src="/images/2026/clients/arco.svg" alt="Arco Educação">
+              <div class="clients__logo">
+                <img class="clients__arco" src="/images/2026/clients/arco.svg" alt="Arco Educação">
+              </div>
               <p>Implementação completa de Salesforce Commerce e app operacional customizado.</p>
             </div>
             
             <div class="clients__card">
-              <img class="clients__arco" src="/images/2026/clients/tramontina.svg" alt="Arco Educação">
+              <div class="clients__logo">
+                <img class="clients__tramontina" src="/images/2026/clients/tramontina.svg" alt="Arco Educação">
+              </div>
               <p>Desenvolvimento de soluções para e-commerce e integração logística.</p>
             </div>
           </div>
@@ -61,12 +69,16 @@ import SwiperSlider from './common/SwiperSlider.astro'
         <swiper-slide>
           <div class="clients__column">
             <div class="clients__card">
-              <img class="clients__arco" src="/images/2026/clients/natura.svg" alt="Arco Educação">
+              <div class="clients__logo">
+                <img class="clients__natura" src="/images/2026/clients/natura.svg" alt="Arco Educação">
+              </div>
               <p>Otimização de experiências digitais e jornadas de compra integradas.</p>
             </div>
             
             <div class="clients__card">
-              <img class="clients__arco" src="/images/2026/clients/enel.svg" alt="Arco Educação">
+              <div class="clients__logo">
+                <img class="clients__enel" src="/images/2026/clients/enel.svg" alt="Arco Educação">
+              </div>
               <p>Suporte digital e otimização de jornadas de clientes corporativos.</p>
             </div>
           </div>
@@ -75,12 +87,16 @@ import SwiperSlider from './common/SwiperSlider.astro'
         <swiper-slide>
           <div class="clients__column">
             <div class="clients__card">
-              <img class="clients__arco" src="/images/2026/clients/cacau-show.svg" alt="Arco Educação">
+              <div class="clients__logo">
+                <img class="clients__cacau" src="/images/2026/clients/cacau-show.svg" alt="Arco Educação">
+              </div>
               <p>Design e automação de fluxos de atendimento e vendas online.</p>
             </div>
             
             <div class="clients__card">
-              <img class="clients__arco" src="/images/2026/clients/havaianas.svg" alt="Arco Educação">
+              <div class="clients__logo">
+                <img class="clients__havaianas" src="/images/2026/clients/havaianas.svg" alt="Arco Educação">
+              </div>
               <p>Desenvolvimento de soluções para e-commerce e integração logística.</p>
             </div>
           </div>
@@ -98,7 +114,7 @@ import SwiperSlider from './common/SwiperSlider.astro'
   }
 
   .clients__slider {
-    margin: 24px 0 48px;
+    margin: 24px 0 0;
   }
 
   .clients__column {
@@ -111,19 +127,59 @@ import SwiperSlider from './common/SwiperSlider.astro'
     display: flex;
     flex-direction: column;
     gap: var(--spacing);
+    height: 230px;
     padding: var(--spacing);
     background-color: var(--card-bg);
     border-radius: var(--card-radius);
     box-shadow: var(--box-shadow);
 
     p {
+      font-weight: 600;
       color: var(--medium-gray);
       line-height: 1.4em;
     }
   }
 
+  .clients__logo {
+    display: flex;
+    align-items: center;
+    height: 75px;
+
+    img {
+      margin-right: auto;
+    }
+  }
+
+  .clients__audi {
+    max-height: 50px;
+  }
+
   .clients__arco {
-    max-width: 138px;
+    max-height: 65px;
+  }
+
+  .clients__natura {
+    max-height: 75px;
+  }
+
+  .clients__cacau {
+    max-height: 75px;
+  }
+
+  .clients__loccitane {
+    max-height: 50px;
+  }
+
+  .clients__tramontina {
+    max-height: 50px;
+  }
+
+  .clients__enel {
+    max-height: 55px;
+  }
+
+  .clients__havaianas {
+    max-height: 50px;
   }
 
   @media (screen(xl)) {

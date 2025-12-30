@@ -5,10 +5,6 @@
   color: var(--dark-gray);
 }
 
-.title span {
-  display: block;
-}
-
 .title-large {
   @extend .title;
 
@@ -25,6 +21,18 @@
   font-weight: 600;
   color: var(--medium-gray);
   line-height: 1.4em;
+}
+
+@media (screen(md)) {
+
+  .title span {
+    display: block;
+  }
+
+  .title-description span {
+    display: block;
+  }
+
 }
 
 @media (screen(lg)) {

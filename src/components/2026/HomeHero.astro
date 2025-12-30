@@ -15,7 +15,6 @@ import WhatsAppIcon2 from "./icons/WhatsAppIcon2.astro"
     </div>
 
     <div class="phones">
-
       <div class="phone">
         <img class="animate-viewport" src="/images/2026/home-hero-phone.png" alt="">
 
@@ -26,7 +25,7 @@ import WhatsAppIcon2 from "./icons/WhatsAppIcon2.astro"
             </div>
             <div>
               <span>Vendas no Whatsapp</span>
-              <span>Um canal de vendas completo, direto na conversa.</span>
+              <span>Um <strong>canal de vendas completo</strong>, direto na conversa.</span>
             </div>
           </div>
         </div>
@@ -37,8 +36,8 @@ import WhatsAppIcon2 from "./icons/WhatsAppIcon2.astro"
               <WhatsAppIcon2 />
             </div>
             <div>
-              <span>Vendas no Whatsapp</span>
-              <span>Um canal de vendas completo, direto na conversa.</span>
+              <span>Reativação via WhatsApp</span>
+              <span>Mensagens diretas para reengajar clientes inativos.</span>
             </div>
           </div>
         </div>
@@ -49,16 +48,13 @@ import WhatsAppIcon2 from "./icons/WhatsAppIcon2.astro"
               <WhatsAppIcon2 />
             </div>
             <div>
-              <span>Vendas no Whatsapp</span>
-              <span>Um canal de vendas completo, direto na conversa.</span>
+              <span>Campanhas no WhatsApp</span>
+              <span>Descontos e ofertas para ativar e converter sua base de clientes</span>
             </div>
           </div>
         </div>
 
-        
-
       </div>
-
     </div>
     
   </div>
@@ -70,6 +66,7 @@ import WhatsAppIcon2 from "./icons/WhatsAppIcon2.astro"
     text-align: center;
     background-color: var(--blue);
     background: var(--linear-gradient);
+    overflow: hidden;
 
     .title-large {
       color: var(--pink);
@@ -111,10 +108,6 @@ import WhatsAppIcon2 from "./icons/WhatsAppIcon2.astro"
     } 
   }
 
-  .tooltip {
-    
-  }
-
   .tooltip__card {
     display: flex;
     gap: var(--spacing);
@@ -130,7 +123,9 @@ import WhatsAppIcon2 from "./icons/WhatsAppIcon2.astro"
       text-align: left;
 
       &:first-child {
+        font-family: var(--title-font);
         font-size: 18px;
+        font-weight: 700;
         margin: 0 0 8px;
       }
 
@@ -147,7 +142,7 @@ import WhatsAppIcon2 from "./icons/WhatsAppIcon2.astro"
     .homeHero {
       position: relative;
       height: 100vh;
-      min-height: 800px;
+      min-height: 760px;
     }
 
     .homeHero__content {
@@ -161,7 +156,6 @@ import WhatsAppIcon2 from "./icons/WhatsAppIcon2.astro"
         position: absolute;
         bottom: 0;
         left: 50%;
-        //transform: translateX(-50%);
 
         transform: translateX(-50%) scale(0.8);
         transform-origin: bottom;

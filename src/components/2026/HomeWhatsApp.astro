@@ -15,7 +15,8 @@ import ButtonArrow from "./common/ButtonArrow.astro"
         <header class="section-header">
           <span class="tag">whatsapp commerce</span>
           <h2 id="homeWhatsApp-heading" class="title-large">
-            Evolua o seu e-commerce com WhatsApp Commerce
+            <span>Evolua o seu e-commerce</span>
+            <span>com WhatsApp Commerce</span>
           </h2>
           <p class="title-description">A solução WhatsApp for Commerce permite que você interaja diretamente com seus clientes de forma rápida e eficiente. Aumente suas vendas e melhore a experiência do usuário com comunicação instantânea.</p>
         </header>
@@ -31,13 +32,15 @@ import ButtonArrow from "./common/ButtonArrow.astro"
           <li>
             <img src="/images/2026/whatsapp-icone-1.svg" alt="">
             <div>
-              <span class="title-small">Interação Rápida</span>
-              <span class="title-description">Converse com seus clientes onde eles estão, no WhatsApp.</span>
+              <span class="title-small">Integração Flexível</span>
+              <span class="title-description">Funciona integrado ao e-commerce ou de forma independente, conforme sua operação.</span>
             </div>
           </li>
         </ul>
 
-        <ButtonArrow label="Quero falar com a Carbon" href="#" cssClass="button-centered" />
+        <div class="homeWhatsApp__action">
+          <ButtonArrow label="Quero falar com a Carbon" href="#" cssClass="button-centered" />
+        </div>
 
       </div>
     </div>
@@ -58,7 +61,7 @@ import ButtonArrow from "./common/ButtonArrow.astro"
   }
 
   .homeWhatsApp__img {
-    margin: 0 auto;
+    display: none;
   }
 
   .homeWhatsApp__list {
@@ -84,7 +87,11 @@ import ButtonArrow from "./common/ButtonArrow.astro"
     }
   }
 
-  @media (screen(xl)) {
+  .homeWhatsApp__action {
+    text-align: center;
+  }
+
+  @media (screen(lg)) {
 
     .homeWhatsApp__wrapper {
       flex-direction: row;
@@ -104,6 +111,15 @@ import ButtonArrow from "./common/ButtonArrow.astro"
       &:last-child {
         flex: 1 1 70%;
       }
+    }
+
+    .homeWhatsApp__img {
+      display: block;
+      margin: 0 auto;
+    }
+
+    .homeWhatsApp__action {
+      text-align: left;
     }
 
   }

@@ -1,5 +1,4 @@
 ---
-// Slider.astro
 interface Props {
   class?: string;
   options?: any;
@@ -7,7 +6,6 @@ interface Props {
 
 const { class: className, options = {} } = Astro.props;
 
-// Configurações Globais (Padrão para todos os sliders)
 const globalDefaults = {
   slidesPerView: 1,
   pagination: { clickable: true },
@@ -27,18 +25,17 @@ const globalDefaults = {
       padding: 30px 30px 60px;
     }
 
+    .swiper-wrapper {
+      align-items: stretch;
+    }
+
     .swiper-button-next, .swiper-button-prev { color: var(--pink); }
     .swiper-pagination-bullet-active { background: var(--pink); }
-
-    @media (min-width: 768px) {
-      
-    }
     `
   ]
 };
 ---
 
-<!-- Passamos as opções via data-attribute para o JS ler -->
 <swiper-container 
   init="false" 
   class={`global-swiper ${className}`} 
@@ -66,7 +63,14 @@ const globalDefaults = {
     });
   }
 
-  // Inicializa ao carregar e também após trocas de página (Astro View Transitions)
   initSwipers();
   document.addEventListener('astro:page-load', initSwipers);
 </script>
+
+<style is:global>
+  swiper-slide {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+</style>

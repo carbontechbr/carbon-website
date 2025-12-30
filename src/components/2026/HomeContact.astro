@@ -14,7 +14,10 @@ import MapIcon from "./icons/MapIcon.astro"
         <header class="section-header">
           <span class="tag">contato</span>
           <h4 class="title-large" id="carbonContact-heading">Fale com a Carbon</h4>
-          <p class="title-description">Preencha o formulário, mande e-mail ou ligue, vamos conversar sobre o seu projeto.</p>
+          <p class="title-description">
+            <span>Preencha o formulário, mande e-mail ou ligue,</span>
+            <span>vamos conversar sobre o seu projeto.</span>
+          </p>
         </header>
 
         <ul class="homeContact__list">
@@ -26,15 +29,17 @@ import MapIcon from "./icons/MapIcon.astro"
           </li>
           <li>
             <span>
-              <WhatsAppIcon />
-            </span>
-            <span>+55 11 98653-9266</span>
-          </li>
-          <li>
-            <span>
               <MapIcon />
             </span>
             <span>Rua dos Pinheiros, 498<br>Pinheiros • São Paulo • 05422-001</span>
+          </li>
+          <li>
+            <a class="button button-outline" href="https://wa.me/+5511986539266" target="_blank">
+              <span>
+                <WhatsAppIcon />
+              </span>
+              <span>chame no whatsapp</span>
+            </a>
           </li>
         </ul>
 
@@ -62,7 +67,7 @@ import MapIcon from "./icons/MapIcon.astro"
   .homeContact__list {
     margin: var(--spacing) 0 0;
     line-height: 1.4em;
-    color: var(--neutral-blue);
+    color: var(--dark-gray-border);
 
     li {
       display: flex;
