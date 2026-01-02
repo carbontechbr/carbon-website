@@ -1,50 +1,47 @@
 ---
 import CarbonLogo from "./common/CarbonLogo.astro";
+import BackToTopButton from '@/components/2026/BackToTopButton.astro';
 ---
 
 <footer class="footer">
   <div class="container">
     <div class="footer__columns">
       <div class="footer__left">
-
-        <CarbonLogo main="#F7F7FA" />
-
+        <a href="#homeHero" aria-label="Voltar ao topo">
+          <CarbonLogo main="#F7F7FA" />
+        </a>
       </div>
       <div class="footer__center">
-
         <nav class="footer__nav">
           <ul>
             <li>
-              <a href="">A Carbon</a>
+              <a href="#aboutCarbon">A Carbon</a>
             </li>
             <li>
-              <a href="">Whatsapp Commerce</a>
+              <a href="#homeWhatsApp">Whatsapp Commerce</a>
             </li>
             <li>
-              <a href="">Clientes</a>
+              <a href="#clients">Clientes</a>
             </li>
             <li>
-              <a href="">Diretoria</a>
+              <a href="#team">Diretoria</a>
             </li>
             <li>
-              <a href="">Contato</a>
+              <a href="#carbonContact">Contato</a>
             </li>
           </ul>
         </nav>
-
       </div>
       <div class="footer__right">
-
         <nav class="footer__social">
           <ul>
             <li>
-              <a href="#">
+              <a href="https://www.linkedin.com/company/carbon-tech-digital/" target="_blank" aria-label="Perfil da Carbon Tech no Linkedin">
                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-2 16h-2v-6h2v6zm-1-6.891c-.607 0-1.1-.496-1.1-1.109 0-.612.492-1.109 1.1-1.109s1.1.497 1.1 1.109c0 .613-.493 1.109-1.1 1.109zm8 6.891h-1.998v-2.861c0-1.881-2.002-1.722-2.002 0v2.861h-2v-6h2v1.093c.872-1.616 4-1.736 4 1.548v3.359z"/></svg>
               </a>
             </li>
           </ul>
         </nav>
-
       </div>
     </div>
   </div>
@@ -53,6 +50,8 @@ import CarbonLogo from "./common/CarbonLogo.astro";
       <span>© Copyright Carbon Tech. Todos os direitos reservados.</span>
     </div>
   </div>
+
+  <BackToTopButton />
 </footer>
 
 <style lang="scss">
