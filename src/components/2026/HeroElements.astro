@@ -25,7 +25,7 @@
   .heroElements__left {
     position: absolute;
     top: 130px;
-    left: -100px;
+    left: -200px;
 
     img {
       &:first-child {
@@ -41,7 +41,7 @@
 
   .heroElements__right {
     position: absolute;
-    right: -100px;
+    right: -300px;
     top: 170px;
 
     img {
@@ -53,6 +53,48 @@
         animation: organicFloatHex 12s ease-in-out infinite alternate;
       }
     }
+  }
+
+  @media (screen(lg)) {
+
+    .heroElements__left {
+      left: -100px;
+    }
+
+    .heroElements__right {
+      right: -240px;
+    }
+
+  }
+
+  @media (min-width: 1600px) {
+
+    .heroElements__left {
+      left: -70px;
+    }
+
+    .heroElements__right {
+      right: -100px;
+    }
+
+  }
+
+  @media (min-height: 1000px) {
+
+    .heroElements__left {
+      top: 200px;
+    }
+
+    .heroElements__right {
+      top: 240px;
+
+      img {
+        &:last-child {
+          margin-top: 30px;
+        }
+      }
+    }
+
   }
 
   @keyframes organicFloatHex {
