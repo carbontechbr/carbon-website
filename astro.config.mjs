@@ -16,7 +16,7 @@ export default defineConfig({
       en: 'pt'
     }
   },
-  devToolbar: {
+  /*devToolbar: {
     enabled: false
-  }
+  }*/
 });
