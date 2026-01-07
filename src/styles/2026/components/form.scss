@@ -1,4 +1,5 @@
 .form-group {
+  position: relative;
   margin: 0 0 var(--spacing);
 
   label {
@@ -14,5 +15,23 @@
     background-color: var(--white);
     border: 1px solid var(--medium-gray);
     border-radius: 8px;
+  }
+
+  .input-error {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    margin: 4px 0;
+    font-size: .75rem;
+    color: #ff2626;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  &.is__error {
+    .input-error {
+      opacity: 1;
+      visibility: visible;
+    }
   }
 }

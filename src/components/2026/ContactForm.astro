@@ -1,34 +1,120 @@
 ---
+import { getI18N } from "@/i18n"
 import ArrowRight from "./icons/ArrowRight.astro"
+import SnackBar from "./common/SnackBar.astro";
+
+const { currentLocale } = Astro;
+const i18n = getI18N({ currentLocale });
+
+const msgs = {
+	"invalid_email" : i18n.CONTACT_FORM.INVALID_EMAIL,
+	"success": i18n.CONTACT_FORM.SUCCESS_MESSAGE
+};
+
+export const prerender = false;
 ---
 
-<form class="form">
+<form class="form" name="frmContact" method="post" netlify>
 
-  <div class="form-group">
-    <label for="">nome completo</label>
-    <input type="text" placeholder="digite seu nome">
+  <div class="form-group js-validate">
+    <label for="name">nome completo</label>
+    <input type="text" name="name" placeholder="digite seu nome" required>
+    <span class="input-error">{i18n.CONTACT_FORM.LABEL_REQUIRED}</span>
   </div>
 
-  <div class="form-group">
-    <label for="">seu email</label>
-    <input type="text" placeholder="digite seu melhor email">
+  <div class="form-group js-validate">
+    <label for="email">seu email</label>
+    <input type="email" name="email" placeholder="digite seu melhor email" required>
+    <span class="input-error">{i18n.CONTACT_FORM.LABEL_REQUIRED}</span>
   </div>
 
-  <div class="form-group">
-    <label for="">assunto</label>
-    <input type="text" placeholder="sobre o que quer falar? :)">
+  <div class="form-group js-validate">
+    <label for="subject">assunto</label>
+    <input type="text" name="subject" placeholder="sobre o que quer falar? :)">
+    <span class="input-error">{i18n.CONTACT_FORM.LABEL_REQUIRED}</span>
   </div>
 
-  <div class="form-group">
-    <label for="">mensagem</label>
-    <textarea rows="5" placeholder="digite sua mensagem"></textarea>
+  <div class="form-group js-validate">
+    <label for="message">mensagem</label>
+    <textarea rows="5" name="message" placeholder="digite sua mensagem" required></textarea>
+    <span class="input-error">{i18n.CONTACT_FORM.LABEL_REQUIRED}</span>
   </div>
 
   <div class="form-actions">
-    <button class="button button-block button-centered">
+    <button class="button button-block button-centered js-submit">
       <span>Enviar mensagem</span>
       <ArrowRight />
     </button>
   </div>
 
+  <SnackBar />
 </form>
+
+<script is:inline define:vars={{ msgs }}>
+	window.msgs = msgs;
+</script>
+
+<script>
+  import { isEmail } from "../../helpers/form";
+  const btnSubmit = document.querySelector('.js-submit');	
+	let time = 0;
+
+  btnSubmit.addEventListener('click', async (e) => {
+    e.preventDefault();
+
+    const contactForm = document.querySelector('form[name="frmContact"]');
+		const fields = contactForm.querySelectorAll('[required]');
+		const formData = new FormData(contactForm);
+		let hasError = false;
+
+    for(let field of fields){
+			field.closest('.js-validate').classList.remove('is__error');	
+
+			if(field.value.trim() === ""){
+				field.closest('.js-validate').classList.add('is__error');
+				hasError = true;				
+			}
+
+			if(field.type == "email" &&  field.value.trim() !== "" && !isEmail(field.value)) {
+				field.closest('.js-validate').classList.add('is__error');
+				field.closest('.js-validate').querySelector('.input-error').innerHTML = window.msgs.invalid_email;
+				hasError = true;	
+			}
+		}
+
+    if(!hasError) {
+      clearTimeout(time);
+			btnSubmit.setAttribute('disabled', true);
+			const snackBar = document.querySelector('.snackbar');
+
+      fetch("/", {
+				method: "POST",
+				headers: { "Content-Type": "application/x-www-form-urlencoded" },
+				body: new URLSearchParams(formData).toString(),
+			})
+			.then(() => {
+				snackBar.classList.add('snackbar--success', 'show');
+				snackBar.querySelector('.snack__message').innerHTML = window.msgs.success;					
+
+				time = setTimeout(() => {
+					snackBar.classList.remove('snackbar--success', 'show');
+				},4000);
+
+				contactForm.reset();
+				btnSubmit.removeAttribute("disabled");				
+			})
+			.catch((e) => {
+				const err = document.querySelectorAll('.js-validate');
+
+				if(err.length){
+					for(let er of err) {
+						er.classList.remove('is__error');	
+					}					
+				}
+
+				contactForm.reset();
+				btnSubmit.removeAttribute("disabled");
+			});
+    }
+  });
+</script>
