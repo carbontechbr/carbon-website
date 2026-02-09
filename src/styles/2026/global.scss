@@ -71,7 +71,7 @@ p {
 @media (max-width: 1259px) {
 
   .only-desktop {
-    display: none;
+    display: none !important;
   }
   
 }
@@ -83,7 +83,7 @@ p {
   }
 
   .only-mobile {
-    display: none;
+    display: none !important;
   }
 
 }

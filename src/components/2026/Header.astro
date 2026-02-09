@@ -2,6 +2,7 @@
 import CarbonLogo from "./common/CarbonLogo.astro";
 import Nav from "./Nav.astro";
 import ButtonArrow from "./common/ButtonArrow.astro";
+import LanguageSelector from "./LanguageSelector.astro";
 ---
 
 <header class="header">
@@ -15,6 +16,8 @@ import ButtonArrow from "./common/ButtonArrow.astro";
       <Nav id="main-nav" />
     </div>
     <div class="header__right">
+      <LanguageSelector />
+
       <ButtonArrow cssClass="only-desktop" label="Fale com a Carbon" href="#carbonContact" variant="button-outline" />
 
       <button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="main-nav">
@@ -79,6 +82,12 @@ import ButtonArrow from "./common/ButtonArrow.astro";
 
     .menu-toggle {
       display: none;
+    }
+
+    .header__right {
+      display: flex;
+      align-items: center;
+      gap: var(--large-spacing);
     }
 
   }

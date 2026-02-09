@@ -44,5 +44,26 @@
     "ABOUT": "About",
     "COMPANY": "Company",
     "COPY": "Copyright CARBON TECH. All rights reserved"
+  },
+
+  "SITE_2026": {
+    "TITLE": "Carbon Tech - Integrated solutions to accelerate digital transformation.",
+    "DESCRIPTION": "Integrated solutions to accelerate digital transformation.",
+    "HERO": {
+      "TITLE": "Integrated solutions to accelerate digital transformation.",
+      "DESCRIPTION": "From diagnosis to long-term support, we operate across every stage of the digital lifecycle with a practical, consultative, and adaptable approach.",
+      "ITEM_1": {
+        "TITLE": "Sales on WhatsApp",
+        "DESCRIPTION": "A <strong>complete sales channel</strong>, directly within the conversation."
+      },
+      "ITEM_2": {
+        "TITLE": "Customer reactivation via WhatsApp",
+        "DESCRIPTION": "Direct messages to re-engage inactive customers."
+      },
+      "ITEM_3": {
+        "TITLE": "WhatsApp Campaigns",
+        "DESCRIPTION": "Discounts and offers to activate and convert your customer base."
+      }
+    }
   }
 }
