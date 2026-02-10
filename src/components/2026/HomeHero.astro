@@ -2,9 +2,9 @@
 import HeroElementsSvg from "./HeroElementsSvg.astro"
 import WhatsAppIcon2 from "./icons/WhatsAppIcon2.astro"
 
-import { getI18N } from "@/i18n";
-const { currentLocale } = Astro;
-const i18n = getI18N({ currentLocale });
+import { getI18N } from "@/i18n"
+const { currentLocale } = Astro
+const i18n = getI18N({ currentLocale })
 ---
 
 <section id="homeHero" class="section homeHero scroll-viewport" aria-labelledby="homeHero-heading">
@@ -21,7 +21,7 @@ const i18n = getI18N({ currentLocale });
 
     <div class="phones">
       <div class="phone">
-        <img class="animate-viewport" src="/images/2026/home-hero-phone.png" alt="Tela do WhatsApp demonstrando uso do WhatsApp Commerce">
+        <img class="animate-viewport" src="/images/2026/home-hero-phone.png" alt={i18n.SITE_2026.HERO.ALT}>
 
         <div class="tooltip tooltip--topLeft animate-viewport">
           <div class="tooltip__card">

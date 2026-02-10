@@ -3,6 +3,10 @@ import CarbonLogo from "./common/CarbonLogo.astro";
 import Nav from "./Nav.astro";
 import ButtonArrow from "./common/ButtonArrow.astro";
 import LanguageSelector from "./LanguageSelector.astro";
+
+import { getI18N } from "@/i18n"
+const { currentLocale } = Astro
+const i18n = getI18N({ currentLocale })
 ---
 
 <header class="header">
@@ -18,7 +22,7 @@ import LanguageSelector from "./LanguageSelector.astro";
     <div class="header__right">
       <LanguageSelector />
 
-      <ButtonArrow cssClass="only-desktop" label="Fale com a Carbon" href="#carbonContact" variant="button-outline" />
+      <ButtonArrow cssClass="only-desktop" label={i18n.SITE_2026.NAV.CONTACT} href="#carbonContact" variant="button-outline" />
 
       <button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="main-nav">
         <svg class="menu-open-icon" clip-rule="evenodd" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m22 16.75c0-.414-.336-.75-.75-.75h-18.5c-.414 0-.75.336-.75.75s.336.75.75.75h18.5c.414 0 .75-.336.75-.75zm0-5c0-.414-.336-.75-.75-.75h-18.5c-.414 0-.75.336-.75.75s.336.75.75.75h18.5c.414 0 .75-.336.75-.75zm0-5c0-.414-.336-.75-.75-.75h-18.5c-.414 0-.75.336-.75.75s.336.75.75.75h18.5c.414 0 .75-.336.75-.75z" fill-rule="nonzero"/></svg>

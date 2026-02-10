@@ -1,19 +1,28 @@
 ---
-import Globe from "./icons/Globe.astro";
-import SmallCaret from "./icons/SmallCaret.astro";
+import Globe from "./icons/Globe.astro"
+import SmallCaret from "./icons/SmallCaret.astro"
+
+const { currentLocale } = Astro
 ---
 
 <div class="languageSelector only-desktop">
   <div class="languageSelector__header">
     <Globe />
-    <span>PT</span>
+
+    {currentLocale == "pt" && <span>PT</span>}
+    {currentLocale == "en" && <span>EN</span>}
+
     <SmallCaret />
   </div>
 
   <div class="languageSelector__options">
     <ul class="languageSelector__list">
-      <li>Português</li>
-      <li>English</li>
+      <li class={currentLocale == "pt" && "current"}>
+        <a href="/2026">Português</a>
+      </li>
+      <li class={currentLocale == "en" && "current"}>
+        <a href="/2026/en">English</a>
+      </li>
     </ul>
   </div>
 </div>
@@ -51,6 +60,10 @@ import SmallCaret from "./icons/SmallCaret.astro";
     margin-top: 20px;
     padding: 16px;
     background-color: var(--white);
+
+    .current {
+      color: var(--pink);
+    }
   }
 
 </style>
