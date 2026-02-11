@@ -38,10 +38,18 @@ const { currentLocale } = Astro
     align-items: center;
     gap: 8px;
     color: var(--white);
+    font-size: 18px;
+    transition: color 250ms;
   }
 
   .languageSelector__header :global(svg) {
     fill: var(--white);
+    transition: color 250ms;
+  }
+
+  .languageSelector__header :global(.small-caret) {
+    transform: rotate(180deg);
+    transition: transform 250ms, color 250ms;
   }
 
   .languageSelector__options {
@@ -52,14 +60,35 @@ const { currentLocale } = Astro
     display: block;
   }
 
+  .languageSelector:hover .languageSelector__header {
+    color: var(--pink);
+  }
+
+  .languageSelector:hover .languageSelector__header :global(svg) {
+    fill: var(--pink);
+  }
+
+  .languageSelector:hover .languageSelector__header :global(.small-caret) {
+    transform: rotate(0deg);
+  }
+
   .languageSelector__options {
     position: absolute;
   }
 
   .languageSelector__list {
-    margin-top: 20px;
-    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--small-spacing);
+    margin-top: var(--small-spacing);
+    padding: var(--small-spacing);
     background-color: var(--white);
+    border-radius: 8px;
+    box-shadow: var(--button-shadow);
+
+    li {
+      font-size: 16px;
+    }
 
     .current {
       color: var(--pink);

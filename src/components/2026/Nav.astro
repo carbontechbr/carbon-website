@@ -36,10 +36,10 @@ const i18n = getI18N({ currentLocale })
   
   <ul class="language-menu only-mobile">
     <li>
-      <a href="/2026">Português</a>
+      <a class={currentLocale == "pt" && "current"} href="/2026">Português</a>
     </li>
     <li>
-      <a href="/2026/en">English</a>
+      <a class={currentLocale == "en" && "current"} href="/2026/en">English</a>
     </li>
   </ul>
 </nav>
@@ -112,6 +112,20 @@ const i18n = getI18N({ currentLocale })
       border-top: 1px solid var(--neutral-blue);
       border-bottom: 1px solid var(--neutral-blue);
     }
+
+    .language-menu {
+      margin-top: calc(var(--spacing) * 1.5);
+      padding-top: calc(var(--spacing) * 1.5);
+      border-top: 1px solid var(--medium-gray);
+
+      a {
+        font-size: 20px;
+      }
+
+      .current {
+        color: var(--pink);
+      }
+    }
   }
 
   @media (screen(xl)) {
@@ -138,7 +152,7 @@ const i18n = getI18N({ currentLocale })
         align-items: center;
         justify-content: center;
         height: 90px;
-        padding: 0 var(--spacing);
+        padding: 0 calc(var(--spacing) / 2);
         border-right: 1px solid var(--neutral-blue);
 
         &:first-child {
@@ -153,7 +167,7 @@ const i18n = getI18N({ currentLocale })
       }
 
       a {
-        font-size: var(--font-size-desktop);
+        font-size: 19px;
         opacity: 1;
         transform: translateX(0);
         transition: color 0.3s ease;
@@ -173,6 +187,20 @@ const i18n = getI18N({ currentLocale })
         background-color: var(--blue);
         border: 1px solid var(--neutral-blue);
         z-index: 1;
+      }
+    }
+
+  }
+
+  @media (min-width: 1360px) {
+
+    .main-nav {
+      li {
+        padding: 0 var(--spacing);
+      }
+
+      a {
+        font-size: var(--font-size-desktop);
       }
     }
 

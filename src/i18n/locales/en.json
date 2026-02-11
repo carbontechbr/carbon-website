@@ -81,11 +81,11 @@
     },
     "ABOUT": {
       "TAG": "about carbon",
-      "TITLE": "<span>Technology specialists.</span><span>Partners in digital transformation.</span>",
+      "TITLE": "<span>Technology specialists.</span> <span>Partners in digital transformation.</span>",
       "DESCRIPTION": "At Carbon Tech, we combine hands-on experience and strategic vision to create solutions that deliver real impact with agility, intelligence, and a focus on results.",
       "ITEM_1": {
         "ALT": "Illustration symbolizing the partnership between man and technology.",
-        "TITLE": "Experience that builds trust",
+        "TITLE": "<span>Experience that</span> <span>builds trust</span>",
         "DESCRIPTION": "Over 15 years working with Salesforce and e-commerce. Projects include Natura, Audi, Cacau Show, and Havaianas."
       },
       "ITEM_2": {
@@ -201,7 +201,7 @@
           "LABEL": "message",
           "PLACEHOLDER": ""
         },
-        "BUTTON": "send message"
+        "BUTTON": "Send message"
       }
     }
   }
