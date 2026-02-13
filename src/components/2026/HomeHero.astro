@@ -5,6 +5,8 @@ import WhatsAppIcon2 from "./icons/WhatsAppIcon2.astro"
 import { getI18N } from "@/i18n"
 const { currentLocale } = Astro
 const i18n = getI18N({ currentLocale })
+
+const deviceImage = currentLocale == "pt" ? "/images/2026/carbonapp/hero-device-pt.svg" : "/images/2026/carbonapp/hero-device-en.svg"
 ---
 
 <section id="homeHero" class="section homeHero scroll-viewport" aria-labelledby="homeHero-heading">
@@ -21,7 +23,7 @@ const i18n = getI18N({ currentLocale })
 
     <div class="phones">
       <div class="phone">
-        <img class="animate-viewport" src="/images/2026/home-hero-phone.png" alt={i18n.SITE_2026.HERO.ALT}>
+        <img class="animate-viewport" src={deviceImage} alt={i18n.SITE_2026.HERO.ALT}>
 
         <div class="tooltip tooltip--topLeft animate-viewport">
           <div class="tooltip__card">
@@ -168,7 +170,7 @@ const i18n = getI18N({ currentLocale })
 
         img {
           display: block;
-          max-width: 600px;
+          max-width: 570px;
         }
       } 
     }

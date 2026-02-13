@@ -4,6 +4,8 @@ import ButtonArrow from "./common/ButtonArrow.astro"
 import { getI18N } from "@/i18n"
 const { currentLocale } = Astro
 const i18n = getI18N({ currentLocale })
+
+const deviceImage = currentLocale == "pt" ? "/images/2026/carbonapp/section-device-pt.svg" : "/images/2026/carbonapp/section-device-en.svg"
 ---
 
 <section id="homeWhatsApp" class="section homeWhatsApp scroll-viewport" aria-labelledby="homeWhatsApp-heading">
@@ -11,7 +13,7 @@ const i18n = getI18N({ currentLocale })
 
     <div class="homeWhatsApp__wrapper">
       <div class="homeWhatsApp__column animate-viewport">
-        <img class="homeWhatsApp__img" src="/images/2026/whatsapp-phone.png" alt="Tela do WhatsApp demonstrando uso do WhatsApp Commerce" loading="lazy">
+        <img class="homeWhatsApp__img" src={deviceImage} alt="Tela do WhatsApp demonstrando uso do WhatsApp Commerce" loading="lazy">
       </div>
       <div class="homeWhatsApp__column animate-viewport">
 
