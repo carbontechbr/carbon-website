@@ -85,7 +85,13 @@ const i18n = getI18N({ currentLocale })
     }
 
     a {
+      transition: color 250ms;
+
       span {
+        color: var(--pink);
+      }
+
+      &:hover {
         color: var(--pink);
       }
     }
