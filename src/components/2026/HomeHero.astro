@@ -1,6 +1,12 @@
 ---
 import HeroElementsSvg from "./HeroElementsSvg.astro"
 import WhatsAppIcon2 from "./icons/WhatsAppIcon2.astro"
+
+import { getI18N } from "@/i18n"
+const { currentLocale } = Astro
+const i18n = getI18N({ currentLocale })
+
+const deviceImage = currentLocale == "pt" ? "/images/2026/carbonapp/hero-device-pt.svg" : "/images/2026/carbonapp/hero-device-en.svg"
 ---
 
 <section id="homeHero" class="section homeHero scroll-viewport" aria-labelledby="homeHero-heading">
@@ -10,14 +16,14 @@ import WhatsAppIcon2 from "./icons/WhatsAppIcon2.astro"
 
     <div class="homeHero__content">
       <header class="section-header animate-viewport">
-        <h1 id="homeHero-heading" class="title-large">Soluções integradas para acelerar a transformação digital</h1>
-        <p class="title-description">Do diagnóstico à sustentação, atuamos em todas as fases do ciclo digital com uma abordagem prática, consultiva e adaptável.</p>
+        <h1 id="homeHero-heading" class="title-large">{i18n.SITE_2026.HERO.TITLE}</h1>
+        <p class="title-description">{i18n.SITE_2026.HERO.DESCRIPTION}</p>
       </header>
     </div>
 
     <div class="phones">
       <div class="phone">
-        <img class="animate-viewport" src="/images/2026/home-hero-phone.png" alt="Tela do WhatsApp demonstrando uso do WhatsApp Commerce">
+        <img class="animate-viewport" src={deviceImage} alt={i18n.SITE_2026.HERO.ALT}>
 
         <div class="tooltip tooltip--topLeft animate-viewport">
           <div class="tooltip__card">
@@ -25,8 +31,8 @@ import WhatsAppIcon2 from "./icons/WhatsAppIcon2.astro"
               <WhatsAppIcon2 />
             </div>
             <div>
-              <span>Vendas no Whatsapp</span>
-              <span>Um <strong>canal de vendas completo</strong>, direto na conversa.</span>
+              <span>{i18n.SITE_2026.HERO.ITEM_1.TITLE}</span>
+              <span set:html={i18n.SITE_2026.HERO.ITEM_1.DESCRIPTION}></span>
             </div>
           </div>
         </div>
@@ -37,8 +43,8 @@ import WhatsAppIcon2 from "./icons/WhatsAppIcon2.astro"
               <WhatsAppIcon2 />
             </div>
             <div>
-              <span>Reativação via WhatsApp</span>
-              <span>Mensagens diretas para reengajar clientes inativos.</span>
+              <span>{i18n.SITE_2026.HERO.ITEM_2.TITLE}</span>
+              <span set:html={i18n.SITE_2026.HERO.ITEM_2.DESCRIPTION}></span>
             </div>
           </div>
         </div>
@@ -49,8 +55,8 @@ import WhatsAppIcon2 from "./icons/WhatsAppIcon2.astro"
               <WhatsAppIcon2 />
             </div>
             <div>
-              <span>Campanhas no WhatsApp</span>
-              <span>Descontos e ofertas para ativar e converter sua base de clientes</span>
+              <span>{i18n.SITE_2026.HERO.ITEM_3.TITLE}</span>
+              <span set:html={i18n.SITE_2026.HERO.ITEM_3.DESCRIPTION}></span>
             </div>
           </div>
         </div>
@@ -164,7 +170,7 @@ import WhatsAppIcon2 from "./icons/WhatsAppIcon2.astro"
 
         img {
           display: block;
-          max-width: 600px;
+          max-width: 570px;
         }
       } 
     }
@@ -230,11 +236,11 @@ import WhatsAppIcon2 from "./icons/WhatsAppIcon2.astro"
       height: calc(100vh - 740px);
 
       .title-large {
-        max-width: 980px;
+        max-width: 1000px;
       }
 
       .title-description {
-        max-width: 700px;
+        max-width: 720px;
       }
     }
 

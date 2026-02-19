@@ -1,16 +1,18 @@
 ---
-import SwiperSlider from './common/SwiperSlider.astro'
+import SwiperSlider from "./common/SwiperSlider.astro"
+
+import { getI18N } from "@/i18n"
+const { currentLocale } = Astro
+const i18n = getI18N({ currentLocale })
 ---
 
 <section id="team" class="section team scroll-viewport" aria-labelledby="team-heading">
   <div class="container">
 
     <header class="section-header animate-viewport">
-      <span class="tag">quem somos</span>
-      <h2 id="team-heading" class="title-large">
-        Nossa experiente liderança
-      </h2>
-      <p class="title-description">Os desafios da liderança tecnológica no centro da transformação digital</p>
+      <span class="tag">{i18n.SITE_2026.TEAM.TAG}</span>
+      <h2 id="team-heading" class="title-large">{i18n.SITE_2026.TEAM.TITLE}</h2>
+      <p class="title-description">{i18n.SITE_2026.TEAM.DESCRIPTION}</p>
     </header>
 
     <div class="team__slider animate-viewport">
@@ -44,12 +46,8 @@ import SwiperSlider from './common/SwiperSlider.astro'
               <p class="team__role">product advisor</p>
             </header>
 
-            <p class="team__subtitle">
-              <span>20+ anos em e-Commerce.</span>
-              <span>Ex-VP da Salesforce.</span>
-            </p>
-
-            <p class="team__description">Fundador e ex-CEO da Atonit, primeira empresa da América Latina adquirida pela Salesforce. Ex-VP de Product Management na Salesforce.</p>
+            <p class="team__subtitle" set:html={i18n.SITE_2026.TEAM.RUPPEL.SUBTITLE}></p>
+            <p class="team__description">{i18n.SITE_2026.TEAM.RUPPEL.DESCRIPTION}</p>
           </article>
         </swiper-slide>
 
@@ -62,9 +60,8 @@ import SwiperSlider from './common/SwiperSlider.astro'
               <p class="team__role">ceo</p>
             </header>
 
-            <p class="team__subtitle">Especialista em produtos digitais e liderança técnica.</p>
-
-            <p class="team__description">Responsável pelo desenvolvimento do marketplace da Atonit. Ex-Gerente de Engenharia na Salesforce, com experiência internacional na gestão de times de alta performance.</p>
+            <p class="team__subtitle" set:html={i18n.SITE_2026.TEAM.VITOR.SUBTITLE}></p>
+            <p class="team__description">{i18n.SITE_2026.TEAM.VITOR.DESCRIPTION}</p>
           </article>
         </swiper-slide>
 
@@ -77,12 +74,8 @@ import SwiperSlider from './common/SwiperSlider.astro'
               <p class="team__role">cto</p>
             </header>
 
-            <p class="team__subtitle">
-              <span>15+ anos em tecnologia</span>
-              <span>e e-Commerce.</span>
-            </p>
-
-            <p class="team__description">Fundador e ex-CTO da Atonit. Pioneiro em Salesforce Commerce no Brasil. Ex-Diretor de Engenharia na Salesforce Commerce Cloud.</p>
+            <p class="team__subtitle" set:html={i18n.SITE_2026.TEAM.PETERSON.SUBTITLE}></p>
+            <p class="team__description">{i18n.SITE_2026.TEAM.PETERSON.DESCRIPTION}</p>
           </article>
         </swiper-slide>
 
@@ -95,9 +88,8 @@ import SwiperSlider from './common/SwiperSlider.astro'
               <p class="team__role">cpg industry advisor</p>
             </header>
 
-            <p class="team__subtitle">Executivo com sólida carreira global em Finanças.</p>
-
-            <p class="team__description">Ex-Diretor Financeiro na P&G e ex-CFO Regional na Reckitt em Dubai. Hoje atua como CFO Regional (Europa, África e Oriente Médio) na Valvoline | Aramco.</p>
+            <p class="team__subtitle" set:html={i18n.SITE_2026.TEAM.SERRANO.SUBTITLE}></p>
+            <p class="team__description">{i18n.SITE_2026.TEAM.SERRANO.DESCRIPTION}</p>
           </article>
         </swiper-slide>
 
@@ -110,9 +102,8 @@ import SwiperSlider from './common/SwiperSlider.astro'
               <p class="team__role">auto industry Advisor</p>
             </header>
 
-            <p class="team__subtitle">C-Level Executive nos setores Automotivo e de Manufatura.</p>
-
-            <p class="team__description">Ex-CDIO da Audi no Brasil/América Latina e ex-Head Salesforce para as Américas no Grupo Volkswagen. Atualmente é Founder & CEO da Konekta Consulting.</p>
+            <p class="team__subtitle" set:html={i18n.SITE_2026.TEAM.NILS.SUBTITLE}></p>
+            <p class="team__description">{i18n.SITE_2026.TEAM.NILS.DESCRIPTION}</p>
           </article>
         </swiper-slide>
       </SwiperSlider>
@@ -163,10 +154,10 @@ import SwiperSlider from './common/SwiperSlider.astro'
   .team__subtitle {
     font-weight: 700;
     color: var(--dark-gray-border);
+  }
 
-    span {
-      display: block;
-    }
+  .team__subtitle :global(span) {
+    display: block;
   }
 
   .team__description {
@@ -174,10 +165,20 @@ import SwiperSlider from './common/SwiperSlider.astro'
     line-height: 1.4em;
   }
 
+  .team__subtitle,
+  .team__description {
+    padding-right: 40px;
+  }
+
   @media (screen(xl)) {
 
     .team__name {
       font-size: 24px;
+    }
+
+    .team__subtitle,
+    .team__description {
+      padding-right: initial;
     }
 
   }

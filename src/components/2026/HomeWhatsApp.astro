@@ -1,47 +1,48 @@
 ---
 import ButtonArrow from "./common/ButtonArrow.astro"
----
 
+import { getI18N } from "@/i18n"
+const { currentLocale } = Astro
+const i18n = getI18N({ currentLocale })
+
+const deviceImage = currentLocale == "pt" ? "/images/2026/carbonapp/section-device-pt.svg" : "/images/2026/carbonapp/section-device-en.svg"
+---
 
 <section id="homeWhatsApp" class="section homeWhatsApp scroll-viewport" aria-labelledby="homeWhatsApp-heading">
   <div class="container">
 
     <div class="homeWhatsApp__wrapper">
       <div class="homeWhatsApp__column animate-viewport">
-        <img class="homeWhatsApp__img" src="/images/2026/whatsapp-phone.png" alt="Tela do WhatsApp demonstrando uso do WhatsApp Commerce" loading="lazy">
+        <img class="homeWhatsApp__img" src={deviceImage} alt="Tela do WhatsApp demonstrando uso do WhatsApp Commerce" loading="lazy">
       </div>
       <div class="homeWhatsApp__column animate-viewport">
 
         <header class="section-header">
-          <span class="tag">whatsapp commerce</span>
-          <h2 id="homeWhatsApp-heading" class="title-large">
-            <span>Evolua o seu e-commerce</span>
-            <span>com WhatsApp Commerce</span>
-          </h2>
-          <p class="title-description">A solução WhatsApp for Commerce permite que você interaja diretamente com seus clientes de forma rápida e eficiente. Aumente suas vendas e melhore a experiência do usuário com comunicação instantânea.</p>
+          <span class="tag">{i18n.SITE_2026.WHATSAPP.TAG}</span>
+          <h2 id="homeWhatsApp-heading" class="title-large" set:html={i18n.SITE_2026.WHATSAPP.TITLE}></h2>
+          <p class="title-description">{i18n.SITE_2026.WHATSAPP.DESCRIPTION}</p>
         </header>
 
         <ul class="homeWhatsApp__list">
           <li>
-            <img src="/images/2026/whatsapp-icone-1.svg" alt="Ícone simbolizando interações" loading="lazy">
+            <img src="/images/2026/whatsapp-icone-1.svg" alt={i18n.SITE_2026.WHATSAPP.ITEM_1.ALT} loading="lazy">
             <div>
-              <span class="title-small">Interação Rápida</span>
-              <span class="title-description">Converse com seus clientes onde eles estão, no WhatsApp.</span>
+              <span class="title-small">{i18n.SITE_2026.WHATSAPP.ITEM_1.TITLE}</span>
+              <span class="title-description">{i18n.SITE_2026.WHATSAPP.ITEM_1.DESCRIPTION}</span>
             </div>
           </li>
           <li>
-            <img src="/images/2026/whatsapp-icone-1.svg" alt="Ícone simbolizando interações" loading="lazy">
+            <img src="/images/2026/whatsapp-icone-1.svg" alt={i18n.SITE_2026.WHATSAPP.ITEM_2.ALT} loading="lazy">
             <div>
-              <span class="title-small">Integração Flexível</span>
-              <span class="title-description">Funciona integrado ao e-commerce ou de forma independente, conforme sua operação.</span>
+              <span class="title-small">{i18n.SITE_2026.WHATSAPP.ITEM_2.TITLE}</span>
+              <span class="title-description">{i18n.SITE_2026.WHATSAPP.ITEM_2.DESCRIPTION}</span>
             </div>
           </li>
         </ul>
 
         <div class="homeWhatsApp__action">
-          <ButtonArrow label="Quero falar com a Carbon" href="#carbonContact" cssClass="button-centered" />
+          <ButtonArrow label={i18n.SITE_2026.WHATSAPP.BUTTON_LABEL} href="#carbonContact" cssClass="button-centered" />
         </div>
-
       </div>
     </div>
 

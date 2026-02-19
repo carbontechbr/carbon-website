@@ -1,13 +1,17 @@
 ---
-import CarbonLogo from "./common/CarbonLogo.astro";
-import BackToTopButton from '@/components/2026/BackToTopButton.astro';
+import CarbonLogo from "./common/CarbonLogo.astro"
+import BackToTopButton from "@/components/2026/BackToTopButton.astro"
+
+import { getI18N } from "@/i18n"
+const { currentLocale } = Astro
+const i18n = getI18N({ currentLocale })
 ---
 
 <footer class="footer">
   <div class="container">
     <div class="footer__columns">
       <div class="footer__left">
-        <a href="#homeHero" aria-label="Voltar ao topo">
+        <a href="#homeHero" aria-label={i18n.SITE_2026.FOOTER.BACK_TO_TOP}>
           <CarbonLogo main="#F7F7FA" />
         </a>
       </div>
@@ -15,19 +19,19 @@ import BackToTopButton from '@/components/2026/BackToTopButton.astro';
         <nav class="footer__nav">
           <ul>
             <li>
-              <a href="#aboutCarbon">A Carbon</a>
+              <a href="#aboutCarbon">{i18n.SITE_2026.NAV.CARBON}</a>
             </li>
             <li>
-              <a href="#homeWhatsApp">Whatsapp Commerce</a>
+              <a href="#homeWhatsApp">{i18n.SITE_2026.NAV.WHATSAPP}</a>
             </li>
             <li>
-              <a href="#clients">Clientes</a>
+              <a href="#clients">{i18n.SITE_2026.NAV.CLIENTS}</a>
             </li>
             <li>
-              <a href="#team">Diretoria</a>
+              <a href="#team">{i18n.SITE_2026.NAV.ABOUT}</a>
             </li>
             <li>
-              <a href="#carbonContact">Contato</a>
+              <a href="#carbonContact">{i18n.SITE_2026.NAV.CONTACT}</a>
             </li>
           </ul>
         </nav>
@@ -36,7 +40,7 @@ import BackToTopButton from '@/components/2026/BackToTopButton.astro';
         <nav class="footer__social">
           <ul>
             <li>
-              <a href="https://www.linkedin.com/company/carbon-tech-digital/" target="_blank" aria-label="Perfil da Carbon Tech no Linkedin">
+              <a href="https://www.linkedin.com/company/carbon-tech-digital/" target="_blank" aria-label={i18n.SITE_2026.FOOTER.LINKEDIN}>
                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-2 16h-2v-6h2v6zm-1-6.891c-.607 0-1.1-.496-1.1-1.109 0-.612.492-1.109 1.1-1.109s1.1.497 1.1 1.109c0 .613-.493 1.109-1.1 1.109zm8 6.891h-1.998v-2.861c0-1.881-2.002-1.722-2.002 0v2.861h-2v-6h2v1.093c.872-1.616 4-1.736 4 1.548v3.359z"/></svg>
               </a>
             </li>
@@ -47,7 +51,7 @@ import BackToTopButton from '@/components/2026/BackToTopButton.astro';
   </div>
   <div class="footer__bottom">
     <div class="container">
-      <span>© Copyright Carbon Tech. Todos os direitos reservados.</span>
+      <span>{i18n.SITE_2026.FOOTER.COPYRIGHT}</span>
     </div>
   </div>
 

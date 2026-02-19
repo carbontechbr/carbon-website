@@ -3,6 +3,10 @@ import ContactForm from "./ContactForm.astro"
 import EmailIcon from "./icons/EmailIcon.astro"
 import WhatsAppIcon from "./icons/WhatsAppIcon.astro"
 import MapIcon from "./icons/MapIcon.astro"
+
+import { getI18N } from "@/i18n"
+const { currentLocale } = Astro
+const i18n = getI18N({ currentLocale })
 ---
 
 <section id="carbonContact" class="section homeContact scroll-viewport" aria-labelledby="carbonContact-heading">
@@ -10,12 +14,9 @@ import MapIcon from "./icons/MapIcon.astro"
     <div class="homeContact__columns">
       <div class="homeContact__left animate-viewport">
         <header class="section-header">
-          <span class="tag">contato</span>
-          <h4 class="title-large" id="carbonContact-heading">Fale com a Carbon</h4>
-          <p class="title-description">
-            <span>Preencha o formulário, mande e-mail ou ligue,</span>
-            <span>vamos conversar sobre o seu projeto.</span>
-          </p>
+          <span class="tag">{i18n.SITE_2026.CONTACT.TAG}</span>
+          <h4 class="title-large" id="carbonContact-heading">{i18n.SITE_2026.CONTACT.TITLE}</h4>
+          <p class="title-description" set:html={i18n.SITE_2026.CONTACT.DESCRIPTION}></p>
         </header>
 
         <ul class="homeContact__list">
@@ -33,7 +34,7 @@ import MapIcon from "./icons/MapIcon.astro"
           </li>
           <li>
             <a class="button button-outline" href="https://wa.me/+5511986539266" target="_blank">
-              <span>chame no whatsapp</span>
+              <span>{i18n.SITE_2026.CONTACT.BUTTON_LABEL}</span>
               <span>
                 <WhatsAppIcon />
               </span>

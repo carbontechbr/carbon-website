@@ -1,17 +1,18 @@
 ---
-import SwiperSlider from './common/SwiperSlider.astro'
+import SwiperSlider from "./common/SwiperSlider.astro"
+
+import { getI18N } from "@/i18n"
+const { currentLocale } = Astro
+const i18n = getI18N({ currentLocale })
 ---
 
 <section id="clients" class="section clients scroll-viewport" aria-labelledby="clients-heading">
   <div class="container">
 
     <header class="section-header animate-viewport">
-      <span class="tag">clientes</span>
-      <h2 id="clients-heading" class="title-large">
-        <span>Algumas das marcas com quem</span>
-        <span>construímos soluções digitais</span>
-      </h2>
-      <p class="title-description">Projetos que combinam tecnologia, estratégia e execução em alto nível.</p>
+      <span class="tag">{i18n.SITE_2026.CLIENTS.TAG}</span>
+      <h2 id="clients-heading" class="title-large" set:html={i18n.SITE_2026.CLIENTS.TITLE}></h2>
+      <p class="title-description">{i18n.SITE_2026.CLIENTS.DESCRIPTION}</p>
     </header>
 
     <div class="clients__slider animate-viewport">
@@ -33,16 +34,16 @@ import SwiperSlider from './common/SwiperSlider.astro'
           <div class="clients__column">
             <div class="clients__card">
               <div class="clients__logo">
-                <img class="clients__audi" src="/images/2026/clients/audi.svg" alt="Logo da Audi" loading="lazy">
+                <img class="clients__audi" src="/images/2026/clients/audi.svg" alt={i18n.SITE_2026.CLIENTS.AUDI.ALT} loading="lazy">
               </div>
-              <p>Arquitetura e replanejamento de sistemas digitais regionais.</p>
+              <p>{i18n.SITE_2026.CLIENTS.AUDI.DESCRIPTION}</p>
             </div>
             
             <div class="clients__card">
               <div class="clients__logo">
-                <img class="clients__loccitane" src="/images/2026/clients/loccitane.svg" alt="Logo da Loccitane" loading="lazy">
+                <img class="clients__loccitane" src="/images/2026/clients/loccitane.svg" alt={i18n.SITE_2026.CLIENTS.LOCCITANE.ALT} loading="lazy">
               </div>
-              <p>Consultoria e aprimoramento de performance em canais digitais.</p>
+              <p>{i18n.SITE_2026.CLIENTS.LOCCITANE.DESCRIPTION}</p>
             </div>
           </div>
         </swiper-slide>
@@ -51,16 +52,16 @@ import SwiperSlider from './common/SwiperSlider.astro'
           <div class="clients__column">
             <div class="clients__card">
               <div class="clients__logo">
-                <img class="clients__arco" src="/images/2026/clients/arco.svg" alt="Logo da Arco Educação" loading="lazy">
+                <img class="clients__arco" src="/images/2026/clients/arco.svg" alt={i18n.SITE_2026.CLIENTS.ARCO.ALT} loading="lazy">
               </div>
-              <p>Implementação completa de Salesforce Commerce e app operacional customizado.</p>
+              <p>{i18n.SITE_2026.CLIENTS.ARCO.DESCRIPTION}</p>
             </div>
             
             <div class="clients__card">
               <div class="clients__logo">
-                <img class="clients__tramontina" src="/images/2026/clients/tramontina.svg" alt="Logo da Tramontina" loading="lazy">
+                <img class="clients__tramontina" src="/images/2026/clients/tramontina.svg" alt={i18n.SITE_2026.CLIENTS.TRAMONTINA.ALT} loading="lazy">
               </div>
-              <p>Desenvolvimento de soluções para e-commerce e integração logística.</p>
+              <p>{i18n.SITE_2026.CLIENTS.TRAMONTINA.DESCRIPTION}</p>
             </div>
           </div>
         </swiper-slide>
@@ -69,16 +70,16 @@ import SwiperSlider from './common/SwiperSlider.astro'
           <div class="clients__column">
             <div class="clients__card">
               <div class="clients__logo">
-                <img class="clients__natura" src="/images/2026/clients/natura.svg" alt="Logo da Natura" loading="lazy">
+                <img class="clients__natura" src="/images/2026/clients/natura.svg" alt={i18n.SITE_2026.CLIENTS.NATURA.ALT} loading="lazy">
               </div>
-              <p>Otimização de experiências digitais e jornadas de compra integradas.</p>
+              <p>{i18n.SITE_2026.CLIENTS.NATURA.DESCRIPTION}</p>
             </div>
             
             <div class="clients__card">
               <div class="clients__logo">
-                <img class="clients__enel" src="/images/2026/clients/enel.svg" alt="Logo da Enel" loading="lazy">
+                <img class="clients__enel" src="/images/2026/clients/enel.svg" alt={i18n.SITE_2026.CLIENTS.ENEL.ALT} loading="lazy">
               </div>
-              <p>Suporte digital e otimização de jornadas de clientes corporativos.</p>
+              <p>{i18n.SITE_2026.CLIENTS.ENEL.DESCRIPTION}</p>
             </div>
           </div>
         </swiper-slide>
@@ -87,16 +88,16 @@ import SwiperSlider from './common/SwiperSlider.astro'
           <div class="clients__column">
             <div class="clients__card">
               <div class="clients__logo">
-                <img class="clients__cacau" src="/images/2026/clients/cacau-show.svg" alt="Logo da Cacau Show" loading="lazy">
+                <img class="clients__cacau" src="/images/2026/clients/cacau-show.svg" alt={i18n.SITE_2026.CLIENTS.CACAUSHOW.ALT} loading="lazy">
               </div>
-              <p>Design e automação de fluxos de atendimento e vendas online.</p>
+              <p>{i18n.SITE_2026.CLIENTS.CACAUSHOW.DESCRIPTION}</p>
             </div>
             
             <div class="clients__card">
               <div class="clients__logo">
-                <img class="clients__havaianas" src="/images/2026/clients/havaianas.svg" alt="Logo da Havaianas" loading="lazy">
+                <img class="clients__havaianas" src="/images/2026/clients/havaianas.svg" alt={i18n.SITE_2026.CLIENTS.HAVAIANAS.ALT} loading="lazy">
               </div>
-              <p>Desenvolvimento de soluções para e-commerce e integração logística.</p>
+              <p>{i18n.SITE_2026.CLIENTS.HAVAIANAS.DESCRIPTION}</p>
             </div>
           </div>
         </swiper-slide>

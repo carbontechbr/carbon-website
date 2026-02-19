@@ -1,0 +1,98 @@
+---
+import Globe from "./icons/Globe.astro"
+import SmallCaret from "./icons/SmallCaret.astro"
+
+const { currentLocale } = Astro
+---
+
+<div class="languageSelector only-desktop">
+  <div class="languageSelector__header">
+    <Globe />
+
+    {currentLocale == "pt" && <span>PT</span>}
+    {currentLocale == "en" && <span>EN</span>}
+
+    <SmallCaret />
+  </div>
+
+  <div class="languageSelector__options">
+    <ul class="languageSelector__list">
+      <li class={currentLocale == "pt" && "current"}>
+        <a href="/2026">Português</a>
+      </li>
+      <li class={currentLocale == "en" && "current"}>
+        <a href="/2026/en">English</a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<style lang="scss">
+
+  .languageSelector {
+    cursor: pointer;
+  }
+
+  .languageSelector__header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--white);
+    font-size: 18px;
+    transition: color 250ms;
+  }
+
+  .languageSelector__header :global(svg) {
+    fill: var(--white);
+    transition: color 250ms;
+  }
+
+  .languageSelector__header :global(.small-caret) {
+    transform: rotate(180deg);
+    transition: transform 250ms, color 250ms;
+  }
+
+  .languageSelector__options {
+    display: none;
+  }
+
+  .languageSelector:hover .languageSelector__options {
+    display: block;
+  }
+
+  .languageSelector:hover .languageSelector__header {
+    color: var(--pink);
+  }
+
+  .languageSelector:hover .languageSelector__header :global(svg) {
+    fill: var(--pink);
+  }
+
+  .languageSelector:hover .languageSelector__header :global(.small-caret) {
+    transform: rotate(0deg);
+  }
+
+  .languageSelector__options {
+    position: absolute;
+  }
+
+  .languageSelector__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--small-spacing);
+    margin-top: var(--small-spacing);
+    padding: var(--small-spacing);
+    background-color: var(--white);
+    border-radius: 8px;
+    box-shadow: var(--button-shadow);
+
+    li {
+      font-size: 16px;
+    }
+
+    .current {
+      color: var(--pink);
+    }
+  }
+
+</style>

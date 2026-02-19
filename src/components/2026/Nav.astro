@@ -4,15 +4,19 @@ interface Props {
 }
 
 const { id } = Astro.props;
+
+import { getI18N } from "@/i18n"
+const { currentLocale } = Astro
+const i18n = getI18N({ currentLocale })
 ---
 
 <nav id={id} class="main-nav">
   <ul>
     <li>
-      <a href="#aboutCarbon">A Carbon</a>
+      <a href="#aboutCarbon">{i18n.SITE_2026.NAV.CARBON}</a>
     </li>
     <li>
-      <a href="#homeWhatsApp">Whatsapp Commerce</a>
+      <a href="#homeWhatsApp">{i18n.SITE_2026.NAV.WHATSAPP}</a>
     </li>
     <!--<li>
       <a class="submenu-toggle" href="#">Nossas Soluções</a>
@@ -20,19 +24,22 @@ const { id } = Astro.props;
         <li>
           <a href="">Whatsapp Commerce</a>
         </li>
-        <li>
-          <a href="">AI Agents</a>
-        </li>
-        <li>
-          <a href="">Consultoria</a>
-        </li>
       </ul>
     </li>-->
     <li>
-      <a href="#clients">Clientes</a>
+      <a href="#clients">{i18n.SITE_2026.NAV.CLIENTS}</a>
     </li>
     <li>
-      <a href="#team">Quem Somos</a>
+      <a href="#team">{i18n.SITE_2026.NAV.ABOUT}</a>
+    </li>
+  </ul>
+  
+  <ul class="language-menu only-mobile">
+    <li>
+      <a class={currentLocale == "pt" && "current"} href="/2026">Português</a>
+    </li>
+    <li>
+      <a class={currentLocale == "en" && "current"} href="/2026/en">English</a>
     </li>
   </ul>
 </nav>
@@ -105,6 +112,20 @@ const { id } = Astro.props;
       border-top: 1px solid var(--neutral-blue);
       border-bottom: 1px solid var(--neutral-blue);
     }
+
+    .language-menu {
+      margin-top: calc(var(--spacing) * 1.5);
+      padding-top: calc(var(--spacing) * 1.5);
+      border-top: 1px solid var(--medium-gray);
+
+      a {
+        font-size: 20px;
+      }
+
+      .current {
+        color: var(--pink);
+      }
+    }
   }
 
   @media (screen(xl)) {
@@ -131,7 +152,7 @@ const { id } = Astro.props;
         align-items: center;
         justify-content: center;
         height: 90px;
-        padding: 0 var(--spacing);
+        padding: 0 calc(var(--spacing) / 2);
         border-right: 1px solid var(--neutral-blue);
 
         &:first-child {
@@ -146,7 +167,7 @@ const { id } = Astro.props;
       }
 
       a {
-        font-size: var(--font-size-desktop);
+        font-size: 19px;
         opacity: 1;
         transform: translateX(0);
         transition: color 0.3s ease;
@@ -166,6 +187,20 @@ const { id } = Astro.props;
         background-color: var(--blue);
         border: 1px solid var(--neutral-blue);
         z-index: 1;
+      }
+    }
+
+  }
+
+  @media (min-width: 1360px) {
+
+    .main-nav {
+      li {
+        padding: 0 var(--spacing);
+      }
+
+      a {
+        font-size: var(--font-size-desktop);
       }
     }
 

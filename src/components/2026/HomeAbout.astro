@@ -1,18 +1,19 @@
 ---
-import SwiperSlider from './common/SwiperSlider.astro'
+import SwiperSlider from "./common/SwiperSlider.astro"
 import ButtonArrow from "./common/ButtonArrow.astro"
+
+import { getI18N } from "@/i18n"
+const { currentLocale } = Astro
+const i18n = getI18N({ currentLocale })
 ---
 
 <section id="aboutCarbon" class="section aboutCarbon scroll-viewport" aria-labelledby="aboutCarbon-heading">
   <div class="container">
 
     <header class="section-header animate-viewport">
-      <span class="tag">sobre a carbon</span>
-      <h2 id="aboutCarbon-heading" class="title-large">
-        <span>Especialistas em Tecnologia.</span>
-        <span>Parceiros na transformação digital.</span>
-      </h2>
-      <p class="title-description">Na Carbon Tech, unimos experiência prática e visão estratégica para criar soluções que geram impacto real com agilidade, inteligência e foco em resultado.</p>
+      <span class="tag">{i18n.SITE_2026.ABOUT.TAG}</span>
+      <h2 id="aboutCarbon-heading" class="title-large" set:html={i18n.SITE_2026.ABOUT.TITLE}></h2>
+      <p class="title-description">{i18n.SITE_2026.ABOUT.DESCRIPTION}</p>
     </header>
 
     <div class="aboutCarbon__slider animate-viewport">
@@ -36,35 +37,32 @@ import ButtonArrow from "./common/ButtonArrow.astro"
       >
         <swiper-slide>
           <article class="aboutCarbon__card">
-            <img src="/images/2026/sobre-ilustracao-1.svg" alt="Ilustração simbolizando parceria entre homem e tecnologia">
-            <h3 class="aboutCarbon__cardTitle">Experiência que constrói confiança</h3>
-            <p class="aboutCarbon__cardDescription">+15 anos atuando com Salesforce e e-commerce. Cases como Natura, Audi, Cacau Show e Havaianas.</p>
+            <img src="/images/2026/sobre-ilustracao-1.svg" alt={i18n.SITE_2026.ABOUT.ITEM_1.ALT}>
+            <h3 class="aboutCarbon__cardTitle" set:html={i18n.SITE_2026.ABOUT.ITEM_1.TITLE}></h3>
+            <p class="aboutCarbon__cardDescription">{i18n.SITE_2026.ABOUT.ITEM_1.DESCRIPTION}</p>
           </article>
         </swiper-slide>
 
         <swiper-slide>
           <article class="aboutCarbon__card">
-            <img src="/images/2026/sobre-ilustracao-2.svg" alt="Ilustração simbolizando controle da tecnologia">
-            <h3 class="aboutCarbon__cardTitle">
-              <span>Time sênior,</span>
-              <span>execução ágil</span>
-            </h3>
-            <p class="aboutCarbon__cardDescription">Equipe pequena, qualificada e próxima. Entregas com profundidade e velocidade.</p>
+            <img src="/images/2026/sobre-ilustracao-2.svg" alt={i18n.SITE_2026.ABOUT.ITEM_2.ALT}>
+            <h3 class="aboutCarbon__cardTitle" set:html={i18n.SITE_2026.ABOUT.ITEM_2.TITLE}></h3>
+            <p class="aboutCarbon__cardDescription">{i18n.SITE_2026.ABOUT.ITEM_2.DESCRIPTION}</p>
           </article>
         </swiper-slide>
 
         <swiper-slide>
           <article class="aboutCarbon__card">
-            <img src="/images/2026/sobre-ilustracao-3.svg" alt="Ilustração simbolizando confiança entre homem e tecnologia">
-            <h3 class="aboutCarbon__cardTitle">Tecnologia com propósito</h3>
-            <p class="aboutCarbon__cardDescription"> Só aplicamos tecnologia quando ela resolve algo real. Simples assim.</p>
+            <img src="/images/2026/sobre-ilustracao-3.svg" alt=alt={i18n.SITE_2026.ABOUT.ITEM_3.ALT}>
+            <h3 class="aboutCarbon__cardTitle" set:html={i18n.SITE_2026.ABOUT.ITEM_3.TITLE}></h3>
+            <p class="aboutCarbon__cardDescription">{i18n.SITE_2026.ABOUT.ITEM_3.DESCRIPTION}</p>
           </article>
         </swiper-slide>
       </SwiperSlider>
     </div>
 
     <div class="aboutCarbon__action animate-viewport">
-      <ButtonArrow label="Quero falar com a Carbon" href="#carbonContact" cssClass="button-centered" />
+      <ButtonArrow label={i18n.SITE_2026.ABOUT.BUTTON_LABEL} href="#carbonContact" cssClass="button-centered" />
     </div>
 
   </div>
@@ -106,10 +104,10 @@ import ButtonArrow from "./common/ButtonArrow.astro"
     font-size: 24px;
     line-height: 1.2em;
     color: var(--pink);
+  }
 
-    span {
-      display: block;
-    }
+  .aboutCarbon__cardTitle :global(span) {
+    display: block;
   }
 
   .aboutCarbon__cardDescription {

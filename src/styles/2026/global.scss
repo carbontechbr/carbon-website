@@ -25,6 +25,7 @@
   --pink-gradient: linear-gradient(130deg, #FC2791 0%, #B30059 100%);
   --box-shadow: 0px 0px 60px -16px #29293433;
 
+  --small-spacing: 16px;
   --spacing: 24px;
   --large-spacing: 32px;
   --section-spacing: 80px;
@@ -71,7 +72,7 @@ p {
 @media (max-width: 1259px) {
 
   .only-desktop {
-    display: none;
+    display: none !important;
   }
   
 }
@@ -83,7 +84,7 @@ p {
   }
 
   .only-mobile {
-    display: none;
+    display: none !important;
   }
 
 }
