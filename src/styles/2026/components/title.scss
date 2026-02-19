@@ -5,6 +5,14 @@
   color: var(--dark-gray);
 }
 
+.title span {
+  display: inline;
+
+  &:not(:first-child) {
+    margin-left: 5px;
+  }
+}
+
 .title-large {
   @extend .title;
 
@@ -27,6 +35,10 @@
 
   .title span {
     display: block;
+
+    &:not(:first-child) {
+      margin-left: initial;
+    }
   }
 
   .title-description span {
