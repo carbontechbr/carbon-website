@@ -1,0 +1,274 @@
+---
+import HeroElementsSvg from "./HeroElementsSvg.astro"
+import WhatsAppIcon2 from "./icons/WhatsAppIcon2.astro"
+
+import { getI18N } from "@/i18n"
+const { currentLocale } = Astro
+const i18n = getI18N({ currentLocale })
+
+const deviceImage = currentLocale == "pt" ? "/images/2026/carbonapp/hero-device-pt.svg" : "/images/2026/carbonapp/hero-device-en.svg"
+---
+
+<section id="homeHero" class="section homeHero scroll-viewport" aria-labelledby="homeHero-heading">
+  <HeroElementsSvg />
+
+  <div class="container">
+
+    <div class="homeHero__content">
+      <header class="section-header animate-viewport">
+        <h1 id="homeHero-heading" class="title-large">{i18n.SITE_2026.HERO.TITLE}</h1>
+        <p class="title-description">{i18n.SITE_2026.HERO.DESCRIPTION}</p>
+      </header>
+    </div>
+
+    <div class="phones">
+      <div class="phone">
+        <img class="animate-viewport" src={deviceImage} alt={i18n.SITE_2026.HERO.ALT}>
+
+        <div class="tooltip tooltip--topLeft animate-viewport">
+          <div class="tooltip__card">
+            <div>
+              <WhatsAppIcon2 />
+            </div>
+            <div>
+              <span>{i18n.SITE_2026.HERO.ITEM_1.TITLE}</span>
+              <span set:html={i18n.SITE_2026.HERO.ITEM_1.DESCRIPTION}></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tooltip tooltip--bottomLeft animate-viewport">
+          <div class="tooltip__card">
+            <div>
+              <WhatsAppIcon2 />
+            </div>
+            <div>
+              <span>{i18n.SITE_2026.HERO.ITEM_2.TITLE}</span>
+              <span set:html={i18n.SITE_2026.HERO.ITEM_2.DESCRIPTION}></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tooltip tooltip--right animate-viewport">
+          <div class="tooltip__card">
+            <div>
+              <WhatsAppIcon2 />
+            </div>
+            <div>
+              <span>{i18n.SITE_2026.HERO.ITEM_3.TITLE}</span>
+              <span set:html={i18n.SITE_2026.HERO.ITEM_3.DESCRIPTION}></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<style lang="scss">
+
+  .homeHero {
+    position: relative;
+    text-align: center;
+    background-color: var(--blue);
+    background: var(--linear-gradient);
+    overflow: hidden;
+
+    .title-large {
+      color: var(--pink);
+    }
+
+    .title-description {
+      color: var(--white);
+    }
+  }
+
+  .homeHero__content {
+    display: flex;
+    align-items: center;
+    margin-top: var(--large-spacing);
+
+    .section-header {
+      margin: 0 auto;
+    }
+
+    .title-large {
+      max-width: 660px;
+    }
+
+    .title-description {
+      max-width: 580px;
+    }
+  }
+
+  .phones {
+    .phone {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing);
+      margin: var(--large-spacing) 0 0;
+
+      img {
+        display: none;
+      }
+    } 
+  }
+
+  .tooltip__card {
+    display: flex;
+    gap: var(--spacing);
+    align-items: center;
+    margin: 0 0 4px;
+    padding: var(--spacing);
+    background-color: var(--white);
+    border-radius: 16px;
+    box-shadow: 0px 20px 24px -4px #00000014;
+
+    span {
+      display: block;
+      text-align: left;
+
+      &:first-child {
+        font-family: var(--title-font);
+        font-size: 18px;
+        font-weight: 700;
+        margin: 0 0 8px;
+      }
+
+      &:last-child {
+        font-size: 16px;
+        line-height: 1.2em;
+        color: var(--medium-gray);
+      }
+    }
+  }
+
+  @media (screen(lg)) {
+
+    .homeHero {
+      position: relative;
+      height: 100vh;
+      min-height: 760px;
+    }
+
+    .homeHero__content {
+      height: calc(100vh - 550px);
+      min-height: 180px;
+      margin-top: 0;
+    }
+
+    .phones {
+      .phone {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+
+        transform: translateX(-50%) scale(0.8);
+        transform-origin: bottom;
+
+        img {
+          display: block;
+          max-width: 570px;
+        }
+      } 
+    }
+
+    .tooltip {
+      position: absolute;
+      z-index: 2;
+
+      &:after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 80px;
+        background-image: url('/images/2026/hero-arrow.svg');
+        background-size: contain;
+        background-repeat: no-repeat;
+      }
+
+      &--topLeft {
+        top: 0;
+        left: -300px;
+
+        &:after {
+          margin-left: auto;
+          margin-right: 60px;
+        }
+      }
+
+      &--bottomLeft {
+        bottom: 10px;
+        left: -200px;
+
+        &:after {
+          margin: 0 auto;
+        }
+      }
+
+      &--right {
+        top: 160px;
+        right: -260px;
+
+        &:after {
+          margin-left: 36px;
+          background-image: url('/images/2026/hero-arrow-right.svg');
+        }
+      }
+    }
+
+    .tooltip__card {
+      width: 400px;
+    }
+
+  }
+
+  @media (screen(xl)) {
+
+    .homeHero {
+      min-height: 940px;
+      padding-top: 130px;
+    }
+
+    .homeHero__content {
+      height: calc(100vh - 740px);
+
+      .title-large {
+        max-width: 1000px;
+      }
+
+      .title-description {
+        max-width: 720px;
+      }
+    }
+
+    .phones {
+      .phone {
+        transform: translateX(-50%) scale(1);
+      }
+    }
+
+    .tooltip {
+      &:after {
+        width: 100px;
+        height: 100px;
+      }
+
+      &--topLeft {
+        left: -320px;
+      }
+
+      &--bottomLeft {
+        left: -220px;
+      }
+
+      &--right {
+        right: -320px;
+      }
+    }
+
+  }
+
+</style>

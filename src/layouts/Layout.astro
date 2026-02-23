@@ -1,7 +1,7 @@
 ---
 import Head from '@/components/Head.astro';
 import Header from '@/components/Header.astro';
-import Footer from '@/components/Footer.astro';
+import Footer from '@/components/Footer.astro'; 
 
 const { title, description } = Astro.props;
 const { currentLocale } = Astro;
@@ -14,46 +14,32 @@ const { currentLocale } = Astro;
 	</head>
 	<body>
 		<Header />
-		<slot />		
+		<slot />
 		<Footer />
-
-		<div class="snackbar">
-			<div class="snack__icon"></div>
-			<div class="snack__message"></div>
-			<div class="snack__close"></div>
-		</div>
-		
 	</body>
 </html>
 
-<script>
-
-	const sections =  document.querySelectorAll('a[href*="#"]');
-
-	sections.forEach(function(e){
-
-		e.addEventListener('click', () => {
-
-			const btnMenu = document.querySelector('.btnMenu.active');
-			const mobileMenu = document.querySelector('.header__contentMenu.active');
-
-			if(btnMenu) {
-				btnMenu.classList.remove('active');
-				mobileMenu.classList.remove('active');
-			}
-		});
-	});	
-
-	const snackBar = document.querySelector('.snackbar');
-	const snackClose = document.querySelector('.snack__close');
-
-	snackClose.addEventListener('click', () => {
-		snackBar.classList.remove('snackbar--success', 'snackbar--error','show');
-	});
-
-</script>
-
 <style lang="scss" is:global>
 	@import '@/styles/global.scss';
-	
 </style>
+
+<script>
+  const initScrollObserver = () => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible-viewport');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    document.querySelectorAll('.scroll-viewport').forEach((el) => {
+      observer.observe(el);
+    });
+  };
+
+  initScrollObserver();
+</script>

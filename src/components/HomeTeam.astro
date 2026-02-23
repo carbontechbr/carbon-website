@@ -1,0 +1,186 @@
+---
+import SwiperSlider from "./common/SwiperSlider.astro"
+
+import { getI18N } from "@/i18n"
+const { currentLocale } = Astro
+const i18n = getI18N({ currentLocale })
+---
+
+<section id="team" class="section team scroll-viewport" aria-labelledby="team-heading">
+  <div class="container">
+
+    <header class="section-header animate-viewport">
+      <span class="tag">{i18n.SITE_2026.TEAM.TAG}</span>
+      <h2 id="team-heading" class="title-large">{i18n.SITE_2026.TEAM.TITLE}</h2>
+      <p class="title-description">{i18n.SITE_2026.TEAM.DESCRIPTION}</p>
+    </header>
+
+    <div class="team__slider animate-viewport">
+      <SwiperSlider 
+        options={{
+          slidesPerView: 1,
+          spaceBetween: 16,
+          breakpoints: {
+            680: {
+              slidesPerView: 2
+            },
+            1024: {
+              slidesPerView: 3
+            },
+            1200: {
+              slidesPerView: 4
+            },
+            1280: {
+              slidesPerView: 5,
+              spaceBetween: 48
+            }
+          }
+        }}
+      >
+        <swiper-slide>
+          <article class="team__card">
+            <img src="/images/2026/team-2/rafael-ruppel.png" alt="Rafael Ruppel" loading="lazy">
+
+            <header class="team__header">
+              <h3 class="team__name">Rafael Ruppel</h3>
+              <p class="team__role">product advisor</p>
+            </header>
+
+            <p class="team__subtitle" set:html={i18n.SITE_2026.TEAM.RUPPEL.SUBTITLE}></p>
+            <p class="team__description">{i18n.SITE_2026.TEAM.RUPPEL.DESCRIPTION}</p>
+          </article>
+        </swiper-slide>
+
+        <swiper-slide>
+          <article class="team__card">
+            <img src="/images/2026/team-2/vitor-santos.png" alt="Vitor Santos" loading="lazy">
+
+            <header class="team__header">
+              <h3 class="team__name">Vitor Santos</h3>
+              <p class="team__role">ceo</p>
+            </header>
+
+            <p class="team__subtitle" set:html={i18n.SITE_2026.TEAM.VITOR.SUBTITLE}></p>
+            <p class="team__description">{i18n.SITE_2026.TEAM.VITOR.DESCRIPTION}</p>
+          </article>
+        </swiper-slide>
+
+        <swiper-slide>
+          <article class="team__card">
+            <img src="/images/2026/team-2/peterson-camargo.png" alt="Peterson Camargo" loading="lazy">
+
+            <header class="team__header">
+              <h3 class="team__name">Peterson Camargo</h3>
+              <p class="team__role">cto</p>
+            </header>
+
+            <p class="team__subtitle" set:html={i18n.SITE_2026.TEAM.PETERSON.SUBTITLE}></p>
+            <p class="team__description">{i18n.SITE_2026.TEAM.PETERSON.DESCRIPTION}</p>
+          </article>
+        </swiper-slide>
+
+        <swiper-slide>
+          <article class="team__card">
+            <img src="/images/2026/team-2/guilherme-serrano.png" alt="Guilherme Serrano" loading="lazy">
+
+            <header class="team__header">
+              <h3 class="team__name">Guilherme Serrano</h3>
+              <p class="team__role">cpg industry advisor</p>
+            </header>
+
+            <p class="team__subtitle" set:html={i18n.SITE_2026.TEAM.SERRANO.SUBTITLE}></p>
+            <p class="team__description">{i18n.SITE_2026.TEAM.SERRANO.DESCRIPTION}</p>
+          </article>
+        </swiper-slide>
+
+        <swiper-slide>
+          <article class="team__card">
+            <img src="/images/2026/team-2/nils-radsak.png" alt="Nils A. Radsak" loading="lazy">
+
+            <header class="team__header">
+              <h3 class="team__name">Nils A. Radsak</h3>
+              <p class="team__role">auto industry advisor</p>
+            </header>
+
+            <p class="team__subtitle" set:html={i18n.SITE_2026.TEAM.NILS.SUBTITLE}></p>
+            <p class="team__description">{i18n.SITE_2026.TEAM.NILS.DESCRIPTION}</p>
+          </article>
+        </swiper-slide>
+      </SwiperSlider>
+    </div>
+
+  </div>
+</section>
+
+<style lang="scss">
+
+  .team {
+    background-color: var(--light-blue);
+    overflow: hidden;
+  }
+
+  .team__slider {
+    margin: 24px 0 0;
+  }
+
+  .team__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing);
+    font-size: 16px;
+
+    img {
+      max-width: 240px;
+    }
+  }
+
+  .team__header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .team__name {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--pink);
+  }
+
+  .team__role {
+    font-weight: 600;
+    color: var(--medium-gray);
+  }
+
+  .team__subtitle {
+    font-weight: 700;
+    color: var(--dark-gray-border);
+  }
+
+  .team__subtitle :global(span) {
+    display: block;
+  }
+
+  .team__description {
+    color: var(--medium-gray);
+    line-height: 1.4em;
+  }
+
+  .team__subtitle,
+  .team__description {
+    padding-right: 40px;
+  }
+
+  @media (screen(xl)) {
+
+    .team__name {
+      font-size: 24px;
+    }
+
+    .team__subtitle,
+    .team__description {
+      padding-right: initial;
+    }
+
+  }
+
+</style>

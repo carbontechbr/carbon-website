@@ -1,166 +1,90 @@
-@import './source/core';
+@import "./components/animations";
+@import "./components/section";
+@import "./components/title";
+@import "./components/tag";
+@import "./components/button";
+@import "./components/form";
+@import "./components/snackbar";
 
 :root {
-   --primary-color: #262E32;
-   --secondary-color: #FC2791;
-   --silver--color: #BEBEBE;
-   --alabaster-color: #F8F8F8;
-   --codGray-color: #1D1D1D;
-   --riverBed-color: #495861;
-}	
+  --blue: #00003F;
+  --neutral-blue: #4C4C78;
+  --light-blue: #F5F7FA;
 
-code {
-   font-family:
-   Menlo,
-   Monaco,
-   Lucida Console,
-   Liberation Mono,
-   DejaVu Sans Mono,
-   Bitstream Vera Sans Mono,
-   Courier New,
-   monospace;
+  --gray-border: #D6DBE4;
+
+  --medium-gray: #5E6573;
+
+  --dark-gray: #1E232B;
+  --dark-gray-border: #3F4552;
+
+  --pink: #FC2791;
+  --white: #F7F7FA;
+
+  --linear-gradient: linear-gradient(130deg,rgba(76, 76, 120, 1) 0%, rgba(0, 0, 63, 1) 100%);
+  --pink-gradient: linear-gradient(130deg, #FC2791 0%, #B30059 100%);
+  --box-shadow: 0px 0px 60px -16px #29293433;
+
+  --small-spacing: 16px;
+  --spacing: 24px;
+  --large-spacing: 32px;
+  --section-spacing: 80px;
+
+  --title-font: "Epilogue", sans-serif;
+  --detail-font: "Sometype Mono", monospace;
+
+  --font-size-mobile: 16px;
+  --font-size-desktop: 20px;
+
+  --default-weight: 400;
+  --anchor-weight: 600;
+
+  --card-bg: var(--light-blue);
+  --card-radius: 16px;
+
+  --button-shadow: 0px 6px 24px -4px #1E232B40;
 }
 
 html {
-   font-family: 'Raleway', sans-serif;
-   line-height: 1;
-   scroll-behavior: smooth;
-}	
+  font-family: "Open Sans", sans-serif;;
+  font-optical-sizing: auto;
+  font-weight: var(--default-weight);
+  font-style: normal;
+  line-height: 1;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-size: var(--font-size-mobile);
+}
 
 p {
-   line-height: 1.2;
+  line-height: 1.2;
 }
 
 .container {
-   max-width: 1440px;
-   margin-left: auto;
-   margin-right: auto;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 var(--spacing);
 }
 
-.btn {
-   border-radius: 8px;
-   font-weight: 700;
+@media (max-width: 1259px) {
+
+  .only-desktop {
+    display: none !important;
+  }
+  
 }
 
-.lineText {
-   position: relative;
-   padding-left: 20px;
-   &::before {
-      content: " ";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 2px;
-      height: 100%;
-      background-color: var(--secondary-color);
-   }
-}
+@media (screen(xl)) {
 
-.custom__title {
-   font-weight: 800;
-   text-transform: uppercase;
-   border-bottom: 2px solid var(--secondary-color);
-   padding-top: 4px;
-}
+  body {
+    font-size: var(--font-size-desktop);
+  }
 
-iframe {
-   width: 100%;
-   height: 100%;
-   min-height: 350px;
-}
+  .only-mobile {
+    display: none !important;
+  }
 
-.is__desktop {
-   display: none;
-}
-
-.snackbar {
-   position: fixed;
-   left: 16px;
-   bottom: 16px;
-   visibility: hidden;
-   display: flex;
-   gap: 16px;
-   min-width: 180px;
-   background-color: #CCCCCC;
-   color: #FFFFFF;
-   text-align: center;
-   border-radius: 4px;
-   padding: 16px;
-   align-items: center;
-   justify-content: space-between;
-   z-index: 99;
-
-   .snack__icon {
-      margin-right: 8px;
-      &:before {
-         font-family: 'icomoon';
-         font-size: 18px;
-         font-weight: normal;
-      }
-   }
-
-   .snack__close {
-      width: 20px;
-      height: 20px;
-      cursor: pointer;
-      
-      &:before {
-         font-family: 'icomoon';
-         content: '\e98f';
-         font-size: 1.2rem;
-         font-weight: normal;
-         color: #ffffff;
-      }
-   }
-
-   &--success {
-      background-color:rgb(80, 117, 80);
-      .snack__icon:before {
-         font-family: 'Raleway';
-         content: ':)';
-      }
-   }
-   &--error {
-      background-color: rgb(226, 96, 96);
-      .snack__icon:before {
-         font-family: 'Raleway';
-         content: ':(';
-      }
-   }
-   &--info {
-      background-color: #495861;
-      .snack__icon:before {
-         font-family: 'Raleway';
-         content: '!';
-      }
-   }
-}
-
-.snack__message {
-   color: #FFFFFF;
-   font-size: .875rem;
-}
-
-.snackbar.show {
-   visibility: visible;
-   animation: fadein 0.5s;
-}
-
-@keyframes fadein {
-   from {bottom: 0; opacity: 0;}
-   to {bottom: 30px; opacity: 1;}
-}
-
-@keyframes fadeout {
-   from {bottom: 30px; opacity: 1;}
-   to {bottom: 0; opacity: 0;}
-}
-
-@media (screen(md)) {
-   .is__mobile {
-      display: none;
-   }
-   .is__desktop {
-      display: initial;
-   }
 }

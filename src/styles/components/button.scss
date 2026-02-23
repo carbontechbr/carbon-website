@@ -1,0 +1,56 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 40px;
+  font-weight: var(--anchor-weight);
+  color: var(--white);
+  background-color: var(--pink);
+  background: var(--pink-gradient);
+  border-radius: 50px;
+  box-shadow: var(--button-shadow);
+  transition: background-color 250ms;
+
+  svg {
+    stroke: var(--dark-gray);
+    transition: stroke 250ms, transform 250ms;
+  }
+
+  &:hover {
+    background-color: var(--pink);
+    border-color: var(--pink);
+
+    svg {
+      stroke: var(--white);
+      transform: translateX(5px);
+    }
+  }
+
+  &.button-centered {
+    padding: 16px 40px;
+  }
+
+  &.button-outline {
+    color: var(--pink);
+    background: initial;
+    background-color: transparent;
+    border: 2px solid var(--pink);
+    box-shadow: initial;
+
+    svg {
+      stroke: var(--pink);
+    }
+
+    &:hover {
+      svg {
+        stroke: var(--white);
+      }
+    }
+  }
+
+  &.button-block {
+    width: 100%;
+    justify-content: center;
+  }
+  
+}

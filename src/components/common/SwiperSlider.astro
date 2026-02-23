@@ -1,0 +1,76 @@
+---
+interface Props {
+  class?: string;
+  options?: any;
+}
+
+const { class: className, options = {} } = Astro.props;
+
+const globalDefaults = {
+  slidesPerView: 1,
+  pagination: { clickable: true },
+  navigation: false,
+  breakpoints: {
+    768: { slidesPerView: 2, centeredSlides: false },
+    1024: { slidesPerView: 3, centeredSlides: false }
+  },
+  injectStyles: [
+    `
+    .swiper {
+      --swiper-pagination-bottom: 8px;
+    }
+
+    .swiper {
+      margin: 0 -30px; 
+      padding: 30px 30px 60px;
+    }
+
+    .swiper-wrapper {
+      align-items: stretch;
+    }
+
+    .swiper-button-next, .swiper-button-prev { color: var(--pink); }
+    .swiper-pagination-bullet-active { background: var(--pink); }
+    `
+  ]
+};
+---
+
+<swiper-container 
+  init="false" 
+  class={`global-swiper ${className}`} 
+  data-options={JSON.stringify({...globalDefaults, ...options})}
+>
+  <slot />
+</swiper-container>
+
+<script>
+  import { register } from 'swiper/element/bundle';
+  register();
+
+  function initSwipers() {
+    const swipers = document.querySelectorAll('swiper-container.global-swiper');
+    
+    swipers.forEach((el) => {
+      // @ts-ignore
+      if (el.initialized) return;
+
+      const customOptions = JSON.parse(el.getAttribute('data-options') || '{}');
+      
+      Object.assign(el, customOptions);
+      // @ts-ignore
+      el.initialize();
+    });
+  }
+
+  initSwipers();
+  document.addEventListener('astro:page-load', initSwipers);
+</script>
+
+<style is:global>
+  swiper-slide {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+</style>

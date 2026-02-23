@@ -44,5 +44,165 @@
     "ABOUT": "About",
     "COMPANY": "Company",
     "COPY": "Copyright CARBON TECH. All rights reserved"
+  },
+
+  "SITE_2026": {
+    "TITLE": "Carbon Tech - Integrated solutions to accelerate digital transformation.",
+    "DESCRIPTION": "Integrated solutions to accelerate digital transformation.",
+    "NAV": {
+      "CARBON": "Carbon",
+      "WHATSAPP": "Whatsapp Commerce",
+      "CLIENTS": "Clients",
+      "ABOUT": "About Us",
+      "CONTACT": "Contact Carbon",
+      "BACK_TO_TOP": "Back to top"
+    },
+    "FOOTER": {
+      "BACK_TO_TOP": "Back to top",
+      "COPYRIGHT": "© Copyright Carbon Tech. All rights reserved.",
+      "LINKEDIN": "Carbon Tech's LinkedIn profile"
+    },
+    "HERO": {
+      "ALT": "WhatsApp screenshot demonstrating the use of WhatsApp Commerce.",
+      "TITLE": "Integrated solutions to accelerate digital transformation",
+      "DESCRIPTION": "From diagnosis to long-term support, we operate across every stage of the digital lifecycle with a practical, consultative, and adaptable approach.",
+      "ITEM_1": {
+        "TITLE": "Sales on WhatsApp",
+        "DESCRIPTION": "A <strong>complete sales channel</strong>, directly within the conversation."
+      },
+      "ITEM_2": {
+        "TITLE": "Customer reactivation via WhatsApp",
+        "DESCRIPTION": "Direct messages to re-engage inactive customers."
+      },
+      "ITEM_3": {
+        "TITLE": "WhatsApp Campaigns",
+        "DESCRIPTION": "Discounts and offers to activate and convert your customer base."
+      }
+    },
+    "ABOUT": {
+      "TAG": "about carbon",
+      "TITLE": "<span>Technology specialists.</span> <span>Partners in digital transformation.</span>",
+      "DESCRIPTION": "At Carbon Tech, we combine hands-on experience and strategic vision to create solutions that deliver real impact with agility, intelligence, and a focus on results.",
+      "ITEM_1": {
+        "ALT": "Illustration symbolizing the partnership between man and technology.",
+        "TITLE": "<span>Experience that</span> <span>builds trust</span>",
+        "DESCRIPTION": "Over 15 years working with Salesforce and e-commerce. Projects include Natura, Audi, Cacau Show, and Havaianas."
+      },
+      "ITEM_2": {
+        "ALT": "Illustration symbolizing control of technology.",
+        "TITLE": "<span>Senior team,</span> <span>agile execution</span>",
+        "DESCRIPTION": "An experienced, highly skilled, and hands-on team delivering with depth and speed."
+      },
+      "ITEM_3": {
+        "ALT": "Illustration symbolizing trust between human and technology.",
+        "TITLE": "Technology with purpose",
+        "DESCRIPTION": "We apply technology only when it solves a real problem. Simple as that."
+      },
+      "BUTTON_LABEL": "Talk to Carbon"
+    },
+    "WHATSAPP": {
+      "ALT": "WhatsApp screenshot demonstrating the use of WhatsApp Commerce.",
+      "TAG": "whatsapp commerce",
+      "TITLE": "<span>Evolve your e-commerce</span><span>with WhatsApp Commerce</span>",
+      "DESCRIPTION": "The WhatsApp for Commerce solution allows you to interact directly with your customers in a fast and efficient way. Increase sales and improve user experience through instant communication.",
+      "ITEM_1": {
+        "ALT": "Icon symbolizing interactions",
+        "TITLE": "Fast interaction",
+        "DESCRIPTION": "Talk to your customers where they already are — on WhatsApp."
+      },
+      "ITEM_2": {
+        "ALT": "Icon symbolizing interactions",
+        "TITLE": "Flexible integration",
+        "DESCRIPTION": "Works integrated with your e-commerce platform or as a standalone solution, depending on your operation."
+      },
+      "BUTTON_LABEL": "Talk to Carbon"
+    },
+    "CLIENTS": {
+      "TAG": "clients",
+      "TITLE": "<span>Some of the brands we’ve</span><span>built digital solutions with</span>",
+      "DESCRIPTION": "Projects that combine technology, strategy, and high-level execution.",
+      "AUDI": {
+        "ALT": "Audi Logo",
+        "DESCRIPTION": "Architecture design and restructuring of regional digital systems."
+      },
+      "LOCCITANE": {
+        "ALT": "Loccitane Logo",
+        "DESCRIPTION": "Consulting and performance optimization across digital channels."
+      },
+      "ARCO": {
+        "ALT": "Arco Logo",
+        "DESCRIPTION": "Full Salesforce Commerce implementation and custom operational app."
+      },
+      "TRAMONTINA": {
+        "ALT": "Tramontina Logo",
+        "DESCRIPTION": "Development of e-commerce solutions and logistics integration."
+      },
+      "NATURA": {
+        "ALT": "Natura Logo",
+        "DESCRIPTION": "Optimization of digital experiences and integrated shopping journeys."
+      },
+      "ENEL": {
+        "ALT": "Enel Logo",
+        "DESCRIPTION": "Digital support and optimization of corporate customer journeys."
+      },
+      "CACAUSHOW": {
+        "ALT": "Cacau Show Logo",
+        "DESCRIPTION": "Design and automation of online service and sales flows."
+      },
+      "HAVAIANAS": {
+        "ALT": "Havaianas Logo",
+        "DESCRIPTION": "Development of e-commerce solutions and logistics integration."
+      }
+    },
+    "TEAM": {
+      "TAG": "who we are",
+      "TITLE": "Our experienced leadership",
+      "DESCRIPTION": "Technology leadership challenges at the core of digital transformation",
+      "RUPPEL": {
+        "SUBTITLE": "<span>20+ years in e-commerce.</span> <span>Former VP at Salesforce.</span>",
+        "DESCRIPTION": "Founder and former CEO of Atonit, the first Latin American company acquired by Salesforce. Former VP of Product Management at Salesforce."
+      },
+      "VITOR": {
+        "SUBTITLE": "Digital product specialist and technical leader.",
+        "DESCRIPTION": "Led the development of Atonit’s marketplace. Former Engineering Manager at Salesforce, with international experience leading high-performance teams."
+      },
+      "PETERSON": {
+        "SUBTITLE": "<span>15+ years in technology</span> <span>and e-commerce.</span>",
+        "DESCRIPTION": "Founder and former CTO of Atonit. Pioneer of Salesforce Commerce in Brazil. Former Director of Engineering at Salesforce Commerce Cloud."
+      },
+      "SERRANO": {
+        "SUBTITLE": "Executive with a strong global career in Finance.",
+        "DESCRIPTION": "Former Finance Director at P&G and former Regional CFO at Reckitt in Dubai. Currently Regional CFO (Europe, Africa, and Middle East) at Valvoline | Aramco."
+      },
+      "NILS": {
+        "SUBTITLE": "C-level executive in the Automotive and Manufacturing sectors.",
+        "DESCRIPTION": "Former CDIO at Audi Brazil/Latin America and former Salesforce Head for the Americas at Volkswagen Group. Currently Founder & CEO of Konekta Consulting."
+      }
+    },
+    "CONTACT": {
+      "TAG": "contact",
+      "TITLE": "Contact Carbon",
+      "DESCRIPTION": "<span>Fill out the form, send us an email, or give us a call —</span> <span>let’s talk about your project.</span>",
+      "BUTTON_LABEL": "contact us on whatsApp",
+      "FORM": {
+        "NAME": {
+          "LABEL": "full name",
+          "PLACEHOLDER": ""
+        },
+        "EMAIL": {
+          "LABEL": "your email",
+          "PLACEHOLDER": ""
+        },
+        "SUBJECT": {
+          "LABEL": "subject",
+          "PLACEHOLDER": ""
+        },
+        "MESSAGE": {
+          "LABEL": "message",
+          "PLACEHOLDER": ""
+        },
+        "BUTTON": "Send message"
+      }
+    }
   }
 }

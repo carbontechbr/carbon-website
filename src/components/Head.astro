@@ -1,11 +1,4 @@
 ---
-interface Props {
-	title?: string;
-	description?: string;
-	image?: string;
-	canonicalURL?: URL | null;
-}
-
 const { title, description, image = '/images/cb-avatar.jpeg', canonicalURL = new URL(Astro.request.url, Astro.site) } = Astro.props;
 const { currentLocale } = Astro;
 ---
@@ -13,17 +6,19 @@ const { currentLocale } = Astro;
 <!-- Global Metadata -->
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+
 <link rel="icon" href="/favicon.ico" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="apple-touch-icon" sizes="192x192" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
 <link href="/site.webmanifest">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="generator" content={Astro.generator} />
 
-<!-- Font preloads -->
-<link rel="preload" href="/fonts/icomoon.woff" as="font" type="font/woff" crossorigin />
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Sometype+Mono:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />

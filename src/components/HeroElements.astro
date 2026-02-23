@@ -1,0 +1,142 @@
+<div class="heroElements">
+  <div class="heroElements__left">
+    <img class="animate-viewport" src="/images/2026/shapes/shape01.svg" alt="">
+
+    <img class="animate-viewport" src="/images/2026/shapes/shape02.svg" alt="">
+  </div>
+  
+  <div class="heroElements__right">
+    <img class="animate-viewport" src="/images/2026/shapes/shape03.svg" alt="">
+
+    <img class="animate-viewport" src="/images/2026/shapes/shape04.svg" alt="">
+  </div>
+</div>
+
+<style lang="scss">
+
+  .heroElements {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    overflow: hidden;
+  }
+
+  .heroElements__left {
+    position: absolute;
+    top: 130px;
+    left: -200px;
+
+    img {
+      &:first-child {
+        animation: organicFloatPoly 12s ease-in-out infinite alternate;
+      }
+
+      &:last-child {
+        margin-top: 60px;
+        animation: organicFloatHex 12s ease-in-out infinite alternate;
+      }
+    }
+  }
+
+  .heroElements__right {
+    position: absolute;
+    right: -300px;
+    top: 170px;
+
+    img {
+      &:first-child {
+        animation: organicFloatPoly 12s ease-in-out infinite alternate;
+      }
+
+      &:last-child {
+        animation: organicFloatHex 12s ease-in-out infinite alternate;
+      }
+    }
+  }
+
+  @media (screen(lg)) {
+
+    .heroElements__left {
+      left: -100px;
+    }
+
+    .heroElements__right {
+      right: -240px;
+    }
+
+  }
+
+  @media (min-width: 1600px) {
+
+    .heroElements__left {
+      left: -70px;
+    }
+
+    .heroElements__right {
+      right: -100px;
+    }
+
+  }
+
+  @media (min-height: 1000px) {
+
+    .heroElements__left {
+      top: 200px;
+    }
+
+    .heroElements__right {
+      top: 240px;
+
+      img {
+        &:last-child {
+          margin-top: 30px;
+        }
+      }
+    }
+
+  }
+
+  @keyframes organicFloatHex {
+    0% {
+      transform: translate(0px, 0px) rotate(0deg) scale(1);
+      opacity: 0.9;
+    }
+    25% {
+      transform: translate(10px, -20px) rotate(5deg) scale(1.02);
+      opacity: 1;
+    }
+    50% {
+      transform: translate(-5px, -10px) rotate(-3deg) scale(0.98);
+      opacity: 0.95;
+    }
+    75% {
+      transform: translate(15px, 5px) rotate(2deg) scale(1.01);
+      opacity: 0.98;
+    }
+    100% {
+      transform: translate(0px, 0px) rotate(0deg) scale(1);
+      opacity: 0.9;
+    }
+  }
+
+  @keyframes organicFloatPoly {
+    0% {
+      transform: translate(0px, 0px) rotate(0deg) scale(1);
+      opacity: 0.95;
+    }
+    30% {
+      transform: translate(-12px, 18px) rotate(-4deg) scale(0.99);
+      opacity: 0.9;
+    }
+    60% {
+      transform: translate(8px, -15px) rotate(6deg) scale(1.03);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(0px, 0px) rotate(0deg) scale(1);
+      opacity: 0.95;
+    }
+  }
+
+</style>

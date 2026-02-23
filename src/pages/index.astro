@@ -1,11 +1,12 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import BannerHero from '@/components/BannerHero.astro';
-import Team from '@/components/Team.astro';
-import Skills from '@/components/Skills.astro';
-import BannerVideo from '@/components/BannerVideo.astro';
-import ContactForm from '@/components/ContactForm.astro';
-import ContactInformation from '@/components/ContactInformation.astro';
+
+import HomeHero from '@/components/HomeHero.astro';
+import HomeAbout from '@/components/HomeAbout.astro';
+import HomeContact from '@/components/HomeContact.astro';
+import HomeClients from '@/components/HomeClients.astro';
+import HomeTeam from '@/components/HomeTeam.astro';
+import HomeWhatsApp from '@/components/HomeWhatsApp.astro';
 
 import { getI18N } from "@/i18n";
 
@@ -13,22 +14,13 @@ const { currentLocale } = Astro;
 const i18n = getI18N({ currentLocale });
 ---
 
-<Layout title='CARBON TECH - Talento e Experiência em E-commerce' description={i18n.TEAM.SHORT_DESCRIPTION}>
+<Layout title='Carbon Tech - Soluções inteligentes para destravar o potencial do seu e-commerce' description={i18n.TEAM.SHORT_DESCRIPTION}>
 	<main>
-		<BannerHero 
-			title={i18n.BANNER_HERO.TITLE}	
-			titleSpan={i18n.BANNER_HERO.TITLE_SPAN}	
-			subtitle={i18n.BANNER_HERO.SUBTITLE}	
-			buttonText={i18n.BANNER_HERO.BUTTON_TEXT}	
-			asset='/images/mascote-animation.png' 
-		/>
-
-		<Team />
-		<Skills />
-		<BannerVideo />
-		<ContactForm />
-		<ContactInformation />
-		
+		<HomeHero />
+		<HomeAbout />
+		<HomeWhatsApp />
+		<HomeClients />
+		<HomeTeam />
+		<HomeContact/>
 	</main>
-		
 </Layout>

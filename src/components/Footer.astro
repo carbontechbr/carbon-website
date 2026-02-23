@@ -1,273 +1,146 @@
 ---
-import { Image } from "astro:assets";
-import SocialMidiaLinks from "./SocialMidiaLinks.astro";
+import CarbonLogo from "./common/CarbonLogo.astro"
+import BackToTopButton from "@/components/BackToTopButton.astro"
 
-import { getI18N } from "@/i18n";
-
-const { currentLocale } = Astro;
-const i18n = getI18N({ currentLocale });
+import { getI18N } from "@/i18n"
+const { currentLocale } = Astro
+const i18n = getI18N({ currentLocale })
 ---
 
-<footer>
+<footer class="footer">
+  <div class="container">
+    <div class="footer__columns">
+      <div class="footer__left">
+        <a href="#homeHero" aria-label={i18n.SITE_2026.FOOTER.BACK_TO_TOP}>
+          <CarbonLogo main="#F7F7FA" />
+        </a>
+      </div>
+      <div class="footer__center">
+        <nav class="footer__nav">
+          <ul>
+            <li>
+              <a href="#aboutCarbon">{i18n.SITE_2026.NAV.CARBON}</a>
+            </li>
+            <li>
+              <a href="#homeWhatsApp">{i18n.SITE_2026.NAV.WHATSAPP}</a>
+            </li>
+            <li>
+              <a href="#clients">{i18n.SITE_2026.NAV.CLIENTS}</a>
+            </li>
+            <li>
+              <a href="#team">{i18n.SITE_2026.NAV.ABOUT}</a>
+            </li>
+            <li>
+              <a href="#carbonContact">{i18n.SITE_2026.NAV.CONTACT}</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__right">
+        <nav class="footer__social">
+          <ul>
+            <li>
+              <a href="https://www.linkedin.com/company/carbon-tech-digital/" target="_blank" aria-label={i18n.SITE_2026.FOOTER.LINKEDIN}>
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-2 16h-2v-6h2v6zm-1-6.891c-.607 0-1.1-.496-1.1-1.109 0-.612.492-1.109 1.1-1.109s1.1.497 1.1 1.109c0 .613-.493 1.109-1.1 1.109zm8 6.891h-1.998v-2.861c0-1.881-2.002-1.722-2.002 0v2.861h-2v-6h2v1.093c.872-1.616 4-1.736 4 1.548v3.359z"/></svg>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="container">
+      <span>{i18n.SITE_2026.FOOTER.COPYRIGHT}</span>
+    </div>
+  </div>
 
-	<div class="footer__content bg-primary pt-8 md:pt-10 pb-6">
-		<button class="footer__btnToTop" aria-label="Voltar ao topo"><i class="icon-angle-up"></i> </button>
-
-		<div class="container px-4 2xl:px-0" style="max-width: 460px;">
-
-			<div class="footer__wrap md:pt-12 lg:flex md:justify-between md:gap-14">
-
-				<div class="footer__logoSocial">
-					<div class="footer__logo mb-5 md:mb-8">
-						<Image src="/images/carbon-footer-logo.png" alt="Carbon Tech Logo Footer" width={290} height={90} densities={[.5, 1]} />
-					</div>
-
-					<div class="footer__address mb-8">
-						<p class="footer__ad footer__adStreet text-white mb-5 text-[0.875rem]">
-							Rua dos Pinheiros, 498 - Pinheiros, São Paulo 05422-001
-						</p>
-						<p class="footer__ad  footer__adPhone text-white mb-5 text-[0.875rem] hidden">
-							<a href="https://wa.me/5511955895548" class="text-white" target="_blank" rel="noopener noreferrer">Telefone/Whatsapp: +55 95589-5548</a>
-						</p>
-						<p class="footer__ad  footer__addEmail text-white mb-5 text-[0.875rem]">
-							<a href="mailto:contato@carbontech.digital" class="text-white">Email: contato@carbontech.digital</a>	
-						</p>
-
-					</div>
-
-					<div class="footer__socialMidia">
-						<SocialMidiaLinks />
-					</div>
-				</div>
-
-				<div class="footer__menu flex-auto md:pt-4 my-10 md:my-0">
-					<div class="footer__menuWrap lg:flex md:gap-8">
-
-						<div class="footer__menuSection md:grow hidden">
-							<section>
-								<h3 class="footer__title text-white mb-4">
-									Educação
-								</h3>
-
-								<ul class="footer__menuItems">
-									<li class="footer__menuItem">
-										<a href="" class="footer__link text-[0.875rem]">
-											Email Marketing
-										</a>
-									</li>
-									<li class="footer__menuItem">
-										<a href="" class="footer__link text-[0.875rem]">
-											Social Media Marketing
-										</a>
-									</li>
-									<li class="footer__menuItem">
-										<a href="" class="footer__link text-[0.875rem]">
-											Search Engine Optimization
-										</a>
-									</li>
-									<li class="footer__menuItem">
-										<a href="" class="footer__link text-[0.875rem]">
-											Product Development
-										</a>
-									</li>
-								</ul>
-							</section>
-						</div>
-
-						<div class="footer__menuSection md:grow hidden">
-							<section>
-								<h3 class="footer__title text-white mb-4">
-									Negócio
-								</h3>
-
-								<ul class="footer__menuItems">
-									<li class="footer__menuItem">
-										<a href="" class="footer__link text-[0.875rem]">
-											Email Marketing
-										</a>
-									</li> 
-								</ul>
-							</section>
-						</div>
-
-						<div class="footer__menuSection md:grow hidden">
-							<section>
-								<h3 class="footer__title text-white mb-4">
-									Developer & IT
-								</h3>
-
-								<ul class="footer__menuItems">
-									<li class="footer__menuItem">
-										<a href="" class="footer__link text-[0.875rem]">
-											Email Marketing
-										</a>
-									</li>
-									<li class="footer__menuItem">
-										<a href="" class="footer__link text-[0.875rem]">
-											SEO
-										</a>
-									</li>
-								</ul>
-							</section>
-						</div>
-
-						<div class="footer__menuSection md:grow">
-							<section>
-								<h3 class="footer__title text-white mb-4">
-									{i18n.FOOTER.COMPANY}										
-								</h3>
-
-								<ul class="footer__menuItems">
-									<li class="footer__menuItem">
-										<a href="#team" class="footer__link text-[0.875rem]">
-											{i18n.FOOTER.ABOUT}	
-										</a>
-									</li>
-
-									<li class="footer__menuItem hidden">
-										<a href="" class="footer__link text-[0.875rem]">
-											Contate-nos
-										</a>
-									</li>
-
-									<li class="footer__menuItem hidden">
-										<a href="" class="footer__link text-[0.875rem]">
-											Carreira
-										</a>
-									</li>
-								</ul>
-							</section>
-						</div>						
-					</div>
-				</div>
-			</div>
-
-		</div>
-
-	</div>
-
-	<div class="footer__copy bg-codGray py-8 md:py-10">
-		<div class="container px-4 2xl:px-0">
-			<div class="text-center">
-				<p class="footer__copyText text-white text-[0.875rem]">
-					© {i18n.FOOTER.COPY}	
-				</p>
-			</div>
-		</div>
-
-	</div>
-
+  <BackToTopButton />
 </footer>
-
-<script>
-
-	const btnScroll = document.querySelector('.footer__btnToTop');
-
-	btnScroll.addEventListener('click', () => {
-		console.log('tesdf');
-		window.scrollTo({
-			top: 0,
-			behavior: 'smooth'
-		});
-	});
-</script>
-
 
 <style lang="scss">
 
-	.footer__content {
-		position: relative;
-	}
+  .footer {
+    color: var(--white);
+    background-color: var(--dark-gray);
 
-	.footer__btnToTop {
-		position: absolute;
-		top: -25px;
-		left: 50%;
-		transform: translateX(-50%);
-		width: 50px;
-		height: 50px;
-		display: inline-flex;
-		justify-content: center;
-		align-items: center;
-		background-color: #FFFFFF;
-		border: 8px solid var(--primary-color);
-		border-radius: 100%;
+    .container {
+      padding-top: var(--section-spacing);
+      padding-bottom: var(--section-spacing);
+    }
+  }
 
-		i::before {
-			font-size: 1.8rem;
-			color: var(--secondary-color);
-		}
-	} 
+  .footer__columns {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+  }
 
-	.footer__title {
-		font-weight: 800;
-	}
+  .footer__nav {
+    text-align: center;
 
-	.footer__menuItems {
-		margin: 20px 0;
-	}
+    li {
+      line-height: 2.4em;
+    }
 
-	.footer__menuItem {
-		line-height: 2;
-	}
+    a {
+      transition: color 250ms;
 
-	.footer__link {
-		color: #CCCCCC;
-		font-size: .875rem;
-	}
+      span {
+        color: var(--pink);
+      }
 
-	.footer__copyText {
-		font-weight: 400;
+      &:hover {
+        color: var(--pink);
+      }
+    }
+  }
 
-		strong {
-			font-weight: 600;
-		}
-	}
+  .footer__social {
+    svg {
+      fill: var(--white);
+    }
+  }
 
-	.footer__socialMidia {
-		:global(.socialMidia) {
-			display: flex;
-			align-items: center;
-			flex-wrap: wrap;
-			gap: 32px;
-			margin: 16px 0;					
-		}	
-		
-		:global(.socialMidia__icon) {
-			color: #FFFFFF;
-			font-size: 1.2rem;
-		}
-	}
+  .footer__bottom {
+    text-align: center;
+    border-top: 1px solid var(--dark-gray-border);
 
+    span {
+      font-size: 12px;
+      font-weight: 400;
+    }
+  }
 
-	@media(screen(md)) {
+  @media (screen(xl)) {
 
-		.footer__logo {
-			max-width: 290px;
-		}
+    .footer__columns {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-		.footer__menu {
-			max-width: 920px;
-		}
+    .footer__nav {
+      text-align: left;
 
-		.footer__btnToTop {
-			top: -50px;
-			width: 100px;
-			height: 100px;	
-			i {
-				position: relative;
-				top: -4px;
-				&::before {
-					font-size: 3.5rem;
-				}			
-			}
-		} 
+      & > ul {
+        display: flex;
+        gap: calc(var(--spacing) * 2);
+      }
 
-		.footer__socialMidia {
-			:global(.socialMidia) {
-				justify-content: center;									
-			}	
-		}
-	}
-	
+      a {
+        font-family: var(--detail-font);
+      }
+    }
+
+    .footer__bottom {
+      span {
+        font-family: var(--detail-font);
+        font-size: 16px;
+      }
+    }
+
+  }
+
 </style>
