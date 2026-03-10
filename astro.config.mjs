@@ -15,5 +15,6 @@ export default defineConfig({
     fallback: {
       en: 'pt'
     }
-  }
+  },
+  site: 'https://carbontech.digital',
 });
