@@ -1,6 +1,7 @@
 ---
-const { title, description, image = '/images/cb-avatar.jpeg', canonicalURL = new URL(Astro.request.url, Astro.site) } = Astro.props;
+const { title, description, image = '/images/2026/carbon-tech-og-image.png', canonicalURL = new URL(Astro.url.pathname, Astro.site) } = Astro.props;
 const { currentLocale } = Astro;
+const ogImageURL = new URL(image, Astro.site);
 ---
 
 <!-- Global Metadata -->
@@ -31,15 +32,25 @@ const { currentLocale } = Astro;
 <!-- Open Graph / Facebook -->
 <meta property="og:locale" content={currentLocale} />
 <meta property="og:type" content="website" />
-<meta property="og:url" content={Astro.url} />
-<meta property="og:site_name" content="CARBON TECH">
+<meta property="og:url" content={Astro.site} />
+<meta property="og:site_name" content="Carbon Tech">
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(image, Astro.url)} />
+<meta property="og:image" content={ogImageURL} />
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={Astro.url} />
+<meta property="twitter:url" content={Astro.site} />
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={new URL(image, Astro.url)} />
+<meta property="twitter:image" content={ogImageURL} />
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZS5SEC966K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-ZS5SEC966K');
+</script>
