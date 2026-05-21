@@ -52,6 +52,8 @@ const i18n = getI18N({ currentLocale })
   <div class="footer__bottom">
     <div class="container">
       <span>{i18n.SITE_2026.FOOTER.COPYRIGHT}</span>
+
+      <img src="/images/2026/salesforce-badge.png" alt="Salesforce Partner">
     </div>
   </div>
 
@@ -107,9 +109,21 @@ const i18n = getI18N({ currentLocale })
     text-align: center;
     border-top: 1px solid var(--dark-gray-border);
 
+    & > .container {
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--spacing) * 2);
+    }
+
     span {
       font-size: 12px;
       font-weight: 400;
+    }
+
+    img {
+      display: block;
+      max-width: 100px;
+      margin: 0 auto;
     }
   }
 
@@ -135,9 +149,19 @@ const i18n = getI18N({ currentLocale })
     }
 
     .footer__bottom {
+      & > .container {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+
       span {
         font-family: var(--detail-font);
         font-size: 16px;
+      }
+
+      img {
+        margin: initial;
       }
     }
 
