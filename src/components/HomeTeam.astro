@@ -28,11 +28,11 @@ const i18n = getI18N({ currentLocale })
               slidesPerView: 3
             },
             1200: {
-              slidesPerView: 4
+              slidesPerView: 4,
+              spaceBetween: 48
             },
             1280: {
-              slidesPerView: 5,
-              spaceBetween: 48
+              slidesPerView: 4
             }
           }
         }}
@@ -62,20 +62,6 @@ const i18n = getI18N({ currentLocale })
 
             <p class="team__subtitle" set:html={i18n.SITE_2026.TEAM.VITOR.SUBTITLE}></p>
             <p class="team__description">{i18n.SITE_2026.TEAM.VITOR.DESCRIPTION}</p>
-          </article>
-        </swiper-slide>
-
-        <swiper-slide>
-          <article class="team__card">
-            <img src="/images/2026/team-2/peterson-camargo.png" alt="Peterson Camargo" loading="lazy">
-
-            <header class="team__header">
-              <h3 class="team__name">Peterson Camargo</h3>
-              <p class="team__role">cto</p>
-            </header>
-
-            <p class="team__subtitle" set:html={i18n.SITE_2026.TEAM.PETERSON.SUBTITLE}></p>
-            <p class="team__description">{i18n.SITE_2026.TEAM.PETERSON.DESCRIPTION}</p>
           </article>
         </swiper-slide>
 
