@@ -53,3 +53,4 @@ Este repositório é a **fonte da verdade** do site. Ao gerar ou atualizar pági
 1. Abrir `/` e `/en/`: sem texto em português na página em inglês.
 2. Enviar o formulário nas duas páginas: aparece em Netlify > Forms > `frmContact`.
 3. Nenhum link com `.html` ou caminho relativo.
+
