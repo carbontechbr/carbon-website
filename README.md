@@ -1,64 +1,34 @@
-# Carbon Tech Web Site
+# Carbon Tech · site
 
-## Requirements
+Site institucional estático (HTML, CSS e JS puros), publicado no Netlify. **Não há build**: o Netlify publica a pasta `site/` como está (`netlify.toml`).
 
-node >= 18
-
-## Get Started
-
-```sh
-git clone 
-cd carbon-site
-git config core.fileMode false
-npm install
-```
-## Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Estrutura
 
 ```text
-/
-├── public/
-│   └── *assets
-├── src/
-│   ├── components/
-│   │   └── *.astro
-|   |   |__*.vue
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
+site/
+├── index.html          # página em português  →  /
+├── en/index.html       # página em inglês     →  /en/
+├── privacidade.html    # política de privacidade (só PT) → /privacidade
+├── 404.html            # 404 em PT   (en/404.html = 404 em EN, servido em /en/*)
+├── styles.css  main.js  analytics.js
+├── assets/             # logos, fotos do time, og-image, favicons
+├── _headers            # cabeçalhos de segurança e cache (Netlify)
+├── sitemap.xml  robots.txt
+└── favicon.ico, site.webmanifest, browserconfig.xml, ícones (raiz)
+netlify.toml            # publish = "site"
+docs/                   # orientações para quem gera/edita o site
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Rodar localmente
 
-Inside of components folder there are `src/components/`, Astro and Vue components.
+Qualquer servidor estático serve, por exemplo: `cd site && python3 -m http.server 8000` (http://localhost:8000).
+Para simular o Netlify por completo (URLs sem `.html`, headers, redirects): `npx netlify-cli dev --dir site`.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Pontos de atenção
 
+- **Dois idiomas = dois arquivos.** Todo ajuste de conteúdo em `site/index.html` deve ser repetido (traduzido) em `site/en/index.html`.
+- **Formulário Netlify `frmContact`**: campos `name`, `email`, `company`, `interest`, `subject`, `message` (+ `form-name` e honeypot `bot-field`). Deve ser idêntico nas duas páginas. As notificações de e-mail são configuradas no painel do Netlify (Forms).
+- Links internos sem `.html` (`/privacidade`) e caminhos absolutos (`/assets/...`).
+- Analytics: GA4 `G-ZS5SEC966K` com Consent Mode (só mede após aceitar o banner de cookies).
 
-## Documentations
-
-[Astro](https://docs.astro.build)
-[Tailwindss](https://docs.astro.build/en/guides/integrations-guide/tailwind/)
-[Vuejs](https://docs.astro.build/en/guides/integrations-guide/vue/)
-
-### Features
-
-- Vuejs
-- Tailwind
-- Sass
+Mais detalhes em [docs/orientacoes-claude-design.md](docs/orientacoes-claude-design.md).

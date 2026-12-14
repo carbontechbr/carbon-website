@@ -1,0 +1,17 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Arquivos sem hash no nome: o navegador sempre revalida (rápido via ETag), sem servir versão velha.
+/styles.css
+  Cache-Control: public, max-age=0, must-revalidate
+/main.js
+  Cache-Control: public, max-age=0, must-revalidate
+/analytics.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Imagens e logos: cache de 1 semana. Se trocar uma imagem, use um nome de arquivo novo.
+/assets/*
+  Cache-Control: public, max-age=604800

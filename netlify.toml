@@ -1,3 +1,10 @@
+# Site estático: sem build. O Netlify publica a pasta "site" como está.
+# O formulário (frmContact) é detectado no deploy a partir do HTML (data-netlify="true").
 [build]
-  command = "npm run build"
-  publish = "dist"
+  publish = "site"
+
+# 404 por idioma: /en/* usa a página em inglês; o resto usa /404.html (automático).
+[[redirects]]
+  from = "/en/*"
+  to = "/en/404.html"
+  status = 404
