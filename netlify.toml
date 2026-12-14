@@ -2,6 +2,9 @@
 # O formulário (frmContact) é detectado no deploy a partir do HTML (data-netlify="true").
 [build]
   publish = "site"
+  # Sem build. O comando precisa existir aqui porque o painel do Netlify ainda tem "npm run build":
+  # sem "command" no arquivo, o do painel é usado (e falha, pois não há package.json).
+  command = "echo 'Site estatico: nada para construir'"
 
 # 404 por idioma: /en/* usa a página em inglês; o resto usa /404.html (automático).
 [[redirects]]
