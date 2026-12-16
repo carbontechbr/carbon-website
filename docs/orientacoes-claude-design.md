@@ -35,7 +35,7 @@ Este repositório é a **fonte da verdade** do site. Ao gerar ou atualizar pági
 
 ## Links externos oficiais (não alterar)
 - LinkedIn: `https://www.linkedin.com/company/carbon-tech-digital/`
-- WhatsApp: `https://wa.me/5511986539266`
+- WhatsApp: `https://wa.me/5511976742145`
 - CarbonZap: `https://zap.carbontech.digital/`
 - CarbonMarketplace: `https://marketplace.carbontech.digital/` (botão temporariamente oculto, comentado no HTML, enquanto o subdomínio não está no ar; manter oculto até avisarem)
 - E-mails: `contato@carbontech.digital` e `privacidade@carbontech.digital`
